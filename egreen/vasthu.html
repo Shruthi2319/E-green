@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lucky Vasthu Plants - AMMU MINI</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif;}
+body{background:#f4f8f5;}
+
+header{
+  background:#2e7d32;color:#fff;padding:20px;text-align:center;position:relative;
+}
+
+.back-btn{
+  position:absolute;left:20px;top:20px;border:none;background:#fff;color:#2e7d32;
+  padding:6px 12px;border-radius:6px;cursor:pointer;
+}
+
+.cart-icon{
+  position:absolute;right:20px;top:20px;
+  background:#fff;color:#2e7d32;padding:6px 12px;border-radius:20px;
+  font-weight:600;cursor:pointer;
+}
+
+/* GRID */
+.plants-grid{
+  padding:20px;
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:20px;
+}
+
+/* CARD */
+.plant-card{
+  background:#fff;border-radius:12px;padding:15px;text-align:center;
+  box-shadow:0 4px 12px rgba(0,0,0,0.1);
+}
+
+.plant-card img{
+  width:100%;height:150px;object-fit:cover;border-radius:8px;
+}
+
+.price{color:#2e7d32;font-weight:600;margin:5px 0;}
+
+.badge{
+  background:#ff9800;color:#fff;padding:4px 8px;
+  font-size:12px;border-radius:6px;
+}
+
+button{
+  border:none;padding:8px 12px;border-radius:6px;margin:5px;cursor:pointer;
+}
+
+.view-btn{background:#2e7d32;color:#fff;}
+.add-btn{background:#1b5e20;color:#fff;}
+.add-btn:disabled{background:#ccc;cursor:not-allowed;}
+
+.wishlist-btn{
+  background:none;
+  font-size:22px;
+}
+
+/* MODAL */
+.modal{
+  display:none;position:fixed;inset:0;background:rgba(0,0,0,0.5);
+  justify-content:center;align-items:center;
+}
+
+.modal-content{
+  background:#fff;padding:20px;border-radius:12px;width:90%;max-width:500px;
+}
+
+.supplier{
+  display:flex;justify-content:space-between;margin:10px 0;
+  padding:10px;background:#f1f8f2;border-radius:8px;
+}
+
+/* TOAST */
+#toast{
+  position:fixed;top:80px;left:50%;
+  transform:translateX(-50%);
+  background:#fff;color:#2e7d32;
+  padding:10px 15px;border-radius:8px;
+  opacity:0;transition:0.3s;
+}
+#toast.show{opacity:1;}
+</style>
+</head>
+
+<body>
+
+<header>
+<button class="back-btn" onclick="location.href='home.html'">← Back</button>
+<h1>🍀 Lucky Vasthu Plants</h1>
+
+<div class="cart-icon" onclick="goToCart()">
+🛒 <span id="cartCount">0</span>
+</div>
+</header>
+
+<div class="plants-grid" id="plantsGrid"></div>
+
+<div class="modal" id="plantModal">
+<div class="modal-content">
+<span onclick="closeModal()" style="cursor:pointer">❌</span>
+<div id="modalBody"></div>
+</div>
+</div>
+
+<div id="toast"></div>
+
+<script>
+
+function goToCart(){location.href="cart.html";}
+
+/* DATA WITH SUPPLIERS */
+const plantsData=[
+
+{
+name:"Money Plant",
+image:"https://theaffordableorganicstore.com/cdn/shop/files/39.jpg?v=1744630674",
+suppliers:[
+{name:"Urban Plants",price:179,stock:1,rating:4.3},
+{name:"Green Nursery",price:199,stock:3,rating:4.5}
+]
+},
+
+{
+name:"Lucky Bamboo",
+image:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQxxRwRCV_V_qJDNBdbzcaXu-6yIHf52CVG-w&s",
+suppliers:[
+{name:"Eco Garden",price:299,stock:2,rating:4.6}
+]
+},
+
+{
+name:"Jade Plant",
+image:"https://kyari.co/cdn/shop/files/1_558289bb-b9ef-423c-a061-4a1042511bce.jpg",
+suppliers:[
+{name:"Urban Plants",price:349,stock:2,rating:4.5}
+]
+},
+
+{
+name:"Tulsi Plant",
+image:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTaPjnMTbbNxOlS0S3P0ubYCtgVeBtY1xevvw&s",
+suppliers:[
+{name:"Green Nursery",price:249,stock:3,rating:4.6}
+]
+},
+
+{
+name:"Snake Plant",
+image:"https://m.media-amazon.com/images/I/61LU65oCAFL._AC_UF1000,1000_QL80_.jpg",
+suppliers:[
+{name:"Urban Plants",price:299,stock:0,rating:4.4}
+]
+},
+
+{
+name:"Peace Lily",
+image:"https://m.media-amazon.com/images/I/51DjUbrhd4L._AC_UF1000,1000_QL80_.jpg",
+suppliers:[
+{name:"Eco Garden",price:349,stock:2,rating:4.6}
+]
+},
+
+{
+name:"Rubber Plant",
+image:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQdP-EQe4fehUticnz23u9yZMfcCikZK5aF4Q&s",
+suppliers:[
+{name:"Urban Plants",price:399,stock:1,rating:4.3}
+]
+},
+
+{
+name:"Aloe Vera",
+image:"https://m.media-amazon.com/images/I/519MgdaT8ZL.jpg",
+suppliers:[
+{name:"Green Nursery",price:199,stock:4,rating:4.5}
+]
+},
+
+{
+name:"Bamboo Palm",
+image:"https://gardengram.in/cdn/shop/files/BambooPalmPlant.png",
+suppliers:[
+{name:"Eco Garden",price:459,stock:2,rating:4.6}
+]
+},
+
+{
+name:"Jasmine Plant",
+image:"https://m.media-amazon.com/images/I/51DjUbrhd4L._AC_UF1000,1000_QL80_.jpg",
+suppliers:[
+{name:"Urban Plants",price:299,stock:1,rating:4.4}
+]
+}
+
+];
+
+let filtered=[...plantsData];
+
+updateCartCount();
+render();
+
+/* RENDER */
+function render(){
+const grid=document.getElementById("plantsGrid");
+grid.innerHTML="";
+
+const wishlist=JSON.parse(localStorage.getItem("wishlist"))||[];
+
+filtered.forEach((p,index)=>{
+
+p.suppliers.sort((a,b)=>a.price-b.price);
+
+const available=p.suppliers.filter(s=>s.stock>0);
+const isOut=available.length===0;
+const best=available[0];
+
+const isWish=wishlist.some(w=>w.name===p.name);
+
+const card=document.createElement("div");
+card.className="plant-card";
+
+card.innerHTML=`
+<img src="${p.image}">
+<h3>${p.name}</h3>
+
+${isOut?'<div class="badge" style="background:red">Out of Stock</div>':'<div class="badge">Best Deal 🔥</div>'}
+
+<div class="price">${isOut?'Unavailable':'₹ '+best.price}</div>
+
+<button class="view-btn">Compare</button>
+<button class="add-btn" ${isOut?'disabled':''}>${isOut?'Out':'Add to Cart'}</button>
+<button class="wishlist-btn">${isWish?'❤️':'🤍'}</button>
+`;
+
+card.querySelector(".view-btn").onclick=()=>openModal(index);
+
+if(!isOut){
+card.querySelector(".add-btn").onclick=()=>addToCart(p,best);
+}
+
+card.querySelector(".wishlist-btn").onclick=()=>{
+toggleWishlist(p);
+render();
+};
+
+grid.appendChild(card);
+
+});
+}
+
+/* MODAL */
+function openModal(index){
+const p=filtered[index];
+const body=document.getElementById("modalBody");
+
+body.innerHTML="<h2>"+p.name+"</h2>";
+
+p.suppliers.forEach(s=>{
+
+const div=document.createElement("div");
+div.className="supplier";
+
+div.innerHTML=`
+<div>
+<strong>${s.name}</strong><br>
+⭐ ${s.rating}<br>
+${s.stock===0?"Out of Stock":s.stock<=2?"Few left 🔥":"In Stock"}
+</div>
+
+<div>
+₹${s.price}
+<button ${s.stock===0?"disabled":""}>${s.stock===0?"Out":"Buy"}</button>
+</div>
+`;
+
+if(s.stock>0){
+div.querySelector("button").onclick=()=>addToCart(p,s);
+}
+
+body.appendChild(div);
+
+});
+
+document.getElementById("plantModal").style.display="flex";
+}
+
+/* CLOSE MODAL */
+function closeModal(){
+document.getElementById("plantModal").style.display="none";
+document.getElementById("modalBody").innerHTML="";
+}
+
+window.addEventListener("click",(e)=>{
+if(e.target.id==="plantModal"){
+closeModal();
+}
+});
+
+/* CART */
+function addToCart(p,s){
+let cart=JSON.parse(localStorage.getItem("cart"))||[];
+
+cart.push({name:p.name, price:s.price, image:p.image, quantity:1});
+
+localStorage.setItem("cart",JSON.stringify(cart));
+
+updateCartCount();
+showToast("Added 🌱");
+}
+
+/* WISHLIST */
+function toggleWishlist(p){
+let w=JSON.parse(localStorage.getItem("wishlist"))||[];
+const i=w.findIndex(x=>x.name===p.name);
+
+if(i>-1){
+w.splice(i,1);
+showToast("Removed ❌");
+}else{
+ w.push({
+  name: p.name,
+  image: p.image,
+  price: Math.min(...p.suppliers.map(s=>s.price))
+});
+showToast("Added ❤️");
+}
+
+localStorage.setItem("wishlist",JSON.stringify(w));
+}
+
+/* COUNT */
+function updateCartCount(){
+let cart=JSON.parse(localStorage.getItem("cart"))||[];
+document.getElementById("cartCount").innerText=cart.length;
+}
+
+/* TOAST */
+function showToast(msg){
+const t=document.getElementById("toast");
+t.innerText=msg;
+t.classList.add("show");
+setTimeout(()=>t.classList.remove("show"),2000);
+}
+
+</script>
+
+</body>
+</html>

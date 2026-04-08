@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Air Purifying Plants - AMMU MINI</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background: #f4f8f5;
+        }
+
+        header {
+            background: #2e7d32;
+            color: #fff;
+            padding: 20px;
+            text-align: center;
+            position: relative;
+        }
+
+        .back-btn {
+            position: absolute;
+            left: 20px;
+            top: 20px;
+            border: none;
+            background: #fff;
+            color: #2e7d32;
+            padding: 6px 12px;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        .cart-icon {
+            position: absolute;
+            right: 20px;
+            top: 20px;
+            background: #fff;
+            color: #2e7d32;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        /* SEARCH BAR */
+        .controls {
+            padding: 15px;
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            flex-wrap: wrap;
+            background: #fff;
+        }
+
+        .controls input,
+        .controls select {
+            padding: 8px;
+            border-radius: 6px;
+            border: 1px solid #ccc;
+        }
+
+        /* GRID FIXED */
+        .plants-grid {
+            padding: 20px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 20px;
+        }
+
+        /* CARD FIXED */
+        .plant-card {
+            background: #fff;
+            border-radius: 12px;
+            padding: 15px;
+            text-align: center;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .plant-card img {
+            width: 100%;
+            height: 150px;
+            object-fit: cover;
+            border-radius: 8px;
+        }
+
+        .price {
+            color: #2e7d32;
+            font-weight: 600;
+            margin: 5px 0;
+        }
+
+        .badge {
+            background: #ff9800;
+            color: #fff;
+            padding: 3px 8px;
+            font-size: 12px;
+            border-radius: 6px;
+        }
+
+        button {
+            border: none;
+            padding: 8px 12px;
+            border-radius: 6px;
+            cursor: pointer;
+            margin: 5px;
+        }
+
+        .view-btn {
+            background: #2e7d32;
+            color: #fff;
+        }
+
+        .add-btn {
+            background: #1b5e20;
+            color: #fff;
+        }
+
+        .wishlist-btn {
+            background: none;
+            font-size: 20px;
+        }
+
+        /* MODAL */
+        .modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.5);
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-content {
+            background: #fff;
+            padding: 20px;
+            border-radius: 12px;
+            width: 90%;
+            max-width: 500px;
+        }
+
+        .supplier {
+            display: flex;
+            justify-content: space-between;
+            margin: 10px 0;
+            padding: 10px;
+            background: #f1f8f2;
+            border-radius: 8px;
+        }
+
+
+        /* TOAST */
+        #toast {
+            position: fixed;
+            top: 80px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #fff;
+            color: #2e7d32;
+            padding: 10px 15px;
+            border-radius: 8px;
+            opacity: 0;
+            transition: 0.3s;
+        }
+
+        #toast.show {
+            opacity: 1;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <button class="back-btn" onclick="location.href='home.html'">← Back</button>
+        <h1>🌿 Air Purifying Plants</h1>
+
+        <div class="cart-icon" onclick="goToCart()">
+            🛒 <span id="cartCount">0</span>
+        </div>
+    </header>
+
+    <!-- SEARCH + SORT -->
+    <div class="controls">
+
+        <input placeholder="Search..." onkeyup="applyFilters(this.value)">
+
+        <select onchange="sortPlants(this.value)">
+            <option value="">Sort</option>
+            <option value="low">Low Price</option>
+            <option value="high">High Price</option>
+        </select>
+
+        <select onchange="filterStock(this.value)">
+            <option value="">Stock</option>
+            <option value="available">In Stock</option>
+            <option value="out">Out of Stock</option>
+        </select>
+
+        <select onchange="filterPrice(this.value)">
+            <option value="">Price Range</option>
+            <option value="low">Below ₹200</option>
+            <option value="mid">₹200 - ₹400</option>
+            <option value="high">Above ₹400</option>
+        </select>
+
+    </div>
+    <div class="plants-grid" id="plantsGrid"></div>
+
+    <!-- MODAL -->
+    <div class="modal" id="plantModal">
+        <div class="modal-content">
+            <span onclick="closeModal()">❌</span>
+            <div id="modalBody"></div>
+        </div>
+    </div>
+
+    <div id="toast"></div>
+
+    <script>
+
+        function goToCart() { location.href = "cart.html"; }
+
+        const plantsData = [
+
+            {
+                name: "Snake Plant",
+                image: "https://m.media-amazon.com/images/I/61LU65oCAFL._AC_UF1000,1000_QL80_.jpg",
+                suppliers: [
+                    { name: "Green Nursery", price: 299, stock: 3, rating: 4.5 },
+                    { name: "Urban Plants", price: 279, stock: 1, rating: 4.3 }
+                ]
+            },
+
+            {
+                name: "Areca Palm",
+                image: "https://rukminim2.flixcart.com/image/480/640/l2z26q80/plant-sapling/w/q/w/yes-perennial-yes-areca-plant-1-decorate-the-world-original-image6gpm55fdp4h.jpeg?q=90",
+                suppliers: [
+                    { name: "Eco Garden", price: 499, stock: 2, rating: 4.6 },
+                    { name: "Urban Plants", price: 479, stock: 0, rating: 4.2 }
+                ]
+            },
+
+            {
+                name: "Peace Lily",
+                image: "https://m.media-amazon.com/images/I/51DjUbrhd4L._AC_UF1000,1000_QL80_.jpg",
+                suppliers: [
+                    { name: "Green Nursery", price: 349, stock: 2, rating: 4.7 },
+                    { name: "Eco Garden", price: 329, stock: 1, rating: 4.5 }
+                ]
+            },
+
+            {
+                name: "Money Plant",
+                image: "https://theaffordableorganicstore.com/cdn/shop/files/39.jpg?v=1744630674",
+                suppliers: [
+                    { name: "Urban Plants", price: 199, stock: 4, rating: 4.3 },
+                    { name: "Eco Garden", price: 189, stock: 2, rating: 4.6 }
+                ]
+            },
+
+            {
+                name: "Spider Plant",
+                image: "https://m.media-amazon.com/images/I/61bfaK6hWpL._AC_UF1000,1000_QL80_.jpg",
+                suppliers: [
+                    { name: "Green Nursery", price: 249, stock: 3, rating: 4.4 },
+                    { name: "Urban Plants", price: 229, stock: 1, rating: 4.2 }
+                ]
+            },
+            {
+                name: "Rubber Plant",
+                image: "https://m.media-amazon.com/images/I/71z4dJMMBmL.jpg",
+                suppliers: [
+                    { name: "Green Nursery", price: 399, stock: 3, rating: 4.6 },
+                    { name: "Urban Plants", price: 379, stock: 1, rating: 4.4 },
+                    { name: "Eco Garden", price: 389, stock: 2, rating: 4.5 }
+                ]
+            },
+
+            {
+                name: "Boston Fern",
+                image: "https://plantsguru.com/cdn/shop/files/3_Boston_Fern.jpg",
+                suppliers: [
+                    { name: "Eco Garden", price: 279, stock: 2, rating: 4.5 },
+                    { name: "Green Nursery", price: 299, stock: 1, rating: 4.3 },
+                    { name: "Urban Plants", price: 269, stock: 0, rating: 4.2 }
+                ]
+            },
+
+            {
+                name: "Aloe Vera (Air)",
+                image: "https://unlimitedgreens.com/cdn/shop/products/Aloe-Vera-Website-Front.webp?v=1763447030&width=768",
+                suppliers: [
+                    { name: "Green Nursery", price: 199, stock: 4, rating: 4.7 },
+                    { name: "Urban Plants", price: 189, stock: 2, rating: 4.5 },
+                    { name: "Eco Garden", price: 179, stock: 1, rating: 4.6 }
+                ]
+            },
+
+            {
+                name: "Chinese Evergreen",
+                image: "https://gardengram.in/cdn/shop/products/41z2SGm4cQS_1_grande.jpg?v=1754982000",
+                suppliers: [
+                    { name: "Urban Plants", price: 329, stock: 2, rating: 4.4 },
+                    { name: "Green Nursery", price: 349, stock: 1, rating: 4.6 },
+                    { name: "Eco Garden", price: 319, stock: 3, rating: 4.5 }
+                ]
+            },
+
+            {
+                name: "Bamboo Palm",
+                image: "https://m.media-amazon.com/images/I/71mSY-wnDfL._AC_UF1000,1000_QL80_.jpg",
+                suppliers: [
+                    { name: "Eco Garden", price: 459, stock: 2, rating: 4.6 },
+                    { name: "Urban Plants", price: 439, stock: 1, rating: 4.4 },
+                    { name: "Green Nursery", price: 449, stock: 0, rating: 4.5 }
+                ]
+            }
+        ];
+
+        let filtered = [...plantsData];
+
+        updateCartCount();
+        render();
+
+        /* SEARCH */
+        function applyFilters(val) {
+            filtered = plantsData.filter(p => p.name.toLowerCase().includes(val.toLowerCase()));
+            render();
+        }
+
+        /* SORT */
+        function sortPlants(val) {
+            if (val === "low") filtered.sort((a, b) => getMin(a) - getMin(b));
+            if (val === "high") filtered.sort((a, b) => getMin(b) - getMin(a));
+            render();
+        }
+        function filterStock(type) {
+
+            if (type === "available") {
+                filtered = plantsData.filter(p =>
+                    p.suppliers.some(s => s.stock > 0)
+                );
+            }
+            else if (type === "out") {
+                filtered = plantsData.filter(p =>
+                    p.suppliers.every(s => s.stock === 0)
+                );
+            }
+            else {
+                filtered = [...plantsData];
+            }
+
+            render();
+        }
+        function filterPrice(type) {
+
+            filtered = plantsData.filter(p => {
+                let min = Math.min(...p.suppliers.map(s => s.price));
+
+                if (type === "low") return min < 200;
+                if (type === "mid") return min >= 200 && min <= 400;
+                if (type === "high") return min > 400;
+
+                return true;
+            });
+
+            render();
+        }
+
+        function getMin(p) { return Math.min(...p.suppliers.map(s => s.price)); }
+
+        /* RENDER */
+        function render() {
+            const grid = document.getElementById("plantsGrid");
+            grid.innerHTML = "";
+
+            const wishlist = JSON.parse(localStorage.getItem("wishlist")) || [];
+
+            filtered.forEach(p => {
+
+                const available = p.suppliers.filter(s => s.stock > 0);
+                const isOut = available.length === 0;
+                const best = available[0];
+
+                const isWish = wishlist.some(w => w.name === p.name);
+
+                const card = document.createElement("div");
+
+                card.className = "plant-card";
+
+                card.innerHTML = `
+<img src="${p.image}">
+<h3>${p.name}</h3>
+
+${isOut ? '<div class="badge" style="background:red">Out of Stock</div>' : '<div class="badge">Best Deal 🔥</div>'}
+
+<div class="price">${isOut ? 'Unavailable' : '₹ ' + best.price}</div>
+
+<button class="view-btn">Compare</button>
+<button class="add-btn" ${isOut ? 'disabled' : ''}>${isOut ? 'Out' : 'Add to Cart'}</button>
+<button class="wishlist-btn">${isWish ? '❤️' : '🤍'}</button>
+`;
+
+                card.querySelector(".wishlist-btn").onclick = () => {
+                    toggleWishlist(p);
+                    render();
+                };
+
+                if (!isOut) {
+                    card.querySelector(".add-btn").onclick = () => addToCart(p, best);
+                }
+
+                card.querySelector(".view-btn").onclick = () => openModal(p);
+
+                grid.appendChild(card);
+
+            });
+        }
+
+        /* MODAL */
+        function openModal(p) {
+            const modal = document.getElementById("plantModal");
+            const body = document.getElementById("modalBody");
+
+            body.innerHTML = "<h2>" + p.name + "</h2>";
+
+            p.suppliers.forEach(s => {
+                const div = document.createElement("div");
+                div.className = "supplier";
+
+                div.innerHTML = `
+<div>
+<strong>${s.name}</strong><br>
+⭐ ${s.rating}<br>
+${s.stock === 0 ? "Out of Stock" : s.stock <= 2 ? "Only few left 🔥" : "In Stock"}
+</div>
+
+<div>
+₹${s.price}
+<button ${s.stock === 0 ? "disabled" : ""}>${s.stock === 0 ? "Out" : "Buy"}</button>
+</div>
+`;
+
+                if (s.stock > 0) {
+                    div.querySelector("button").onclick = () => addToCart(p, s);
+                }
+
+                body.appendChild(div);
+            });
+
+            modal.style.display = "flex";
+        }
+
+        function closeModal() {
+            document.getElementById("plantModal").style.display = "none";
+        }
+
+        window.onclick = (e) => {
+            if (e.target.id === "plantModal") closeModal();
+        };
+
+        /* CART */
+        function addToCart(p, s) {
+            let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+            cart.push({ name: p.name, price: s.price, image: p.image, quantity: 1 });
+
+            localStorage.setItem("cart", JSON.stringify(cart));
+
+            updateCartCount();
+            showToast("Added 🌱");
+        }
+
+        /* WISHLIST */
+        function toggleWishlist(p) {
+            let w = JSON.parse(localStorage.getItem("wishlist")) || [];
+            const i = w.findIndex(x => x.name === p.name);
+            if (i > -1) w.splice(i, 1);
+            else w.push({
+                name: p.name,
+                image: p.image,
+                price: Math.min(...p.suppliers.map(s => s.price))
+            });
+            localStorage.setItem("wishlist", JSON.stringify(w));
+        }
+
+        /* COUNT */
+        function updateCartCount() {
+            let cart = JSON.parse(localStorage.getItem("cart")) || [];
+            document.getElementById("cartCount").innerText = cart.length;
+        }
+
+        /* TOAST */
+        function showToast(msg) {
+            const t = document.getElementById("toast");
+            t.innerText = msg;
+            t.classList.add("show");
+            setTimeout(() => t.classList.remove("show"), 2000);
+        }
+
+    </script>
+
+</body>
+
+</html>

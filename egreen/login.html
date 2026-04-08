@@ -1,0 +1,783 @@
+<!DOCTYPE html> 
+<html>
+
+<head>
+    <title>E-Green House - Login</title>
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="notifications.css">
+
+    <style>
+        /* Your exact CSS - inline */
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-green: #2d5016;
+            --secondary-green: #4a7c59;
+            --dark-green: #1a3a2e;
+            --light-green: #e8f5e9;
+            --accent-green: #76c893;
+            --text-dark: #1a1a1a;
+            --text-light: #666666;
+            --white: #ffffff;
+            --shadow: rgba(45, 80, 22, 0.15);
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #0a2f1f 0%, #1a4d2e 50%, #2d5016 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Animated Floating Leaves Background */
+        .animated-background {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            overflow: hidden;
+            pointer-events: none;
+        }
+
+        .leaf {
+            position: absolute;
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, rgba(118, 200, 147, 0.3), rgba(45, 80, 22, 0.2));
+            clip-path: ellipse(40% 50% at 50% 50%);
+            animation: float 15s infinite ease-in-out;
+            opacity: 0.6;
+        }
+
+        .leaf-1 {
+            top: 10%;
+            left: 10%;
+            animation-delay: 0s;
+            animation-duration: 12s;
+        }
+
+        .leaf-2 {
+            top: 70%;
+            left: 20%;
+            animation-delay: 3s;
+            animation-duration: 15s;
+        }
+
+        .leaf-3 {
+            top: 30%;
+            right: 15%;
+            animation-delay: 6s;
+            animation-duration: 18s;
+        }
+
+        .leaf-4 {
+            bottom: 20%;
+            left: 40%;
+            animation-delay: 9s;
+            animation-duration: 14s;
+        }
+
+        .leaf-5 {
+            top: 50%;
+            right: 30%;
+            animation-delay: 12s;
+            animation-duration: 16s;
+        }
+
+        .leaf-6 {
+            bottom: 40%;
+            right: 10%;
+            animation-delay: 2s;
+            animation-duration: 13s;
+        }
+
+        @keyframes float {
+
+            0%,
+            100% {
+                transform: translateY(0) rotate(0deg);
+                opacity: 0.6;
+            }
+
+            25% {
+                transform: translateY(-30px) rotate(5deg);
+                opacity: 0.8;
+            }
+
+            50% {
+                transform: translateY(-60px) rotate(-5deg);
+                opacity: 0.4;
+            }
+
+            75% {
+                transform: translateY(-30px) rotate(3deg);
+                opacity: 0.7;
+            }
+        }
+
+        /* Main Container */
+        .container {
+            width: 100%;
+            max-width: 440px;
+            margin: 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Background Section */
+        .background-section {
+            position: absolute;
+            top: -120px;
+            left: 0;
+            right: 0;
+            height: 360px;
+            z-index: 0;
+        }
+
+        .plant-image-container {
+            width: 100%;
+            height: 100%;
+            background: url('https://images.unsplash.com/photo-1466781783364-36c955e42a7f?w=800&q=80') center/cover;
+            position: relative;
+            border-radius: 40px 40px 0 0;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding-top: 40px;
+        }
+
+        .plants-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(180deg, rgba(26, 58, 46, 0.5) 0%, rgba(45, 80, 22, 0.7) 100%);
+            z-index: 1;
+        }
+
+        /* Header Section */
+        .header-section {
+            text-align: center;
+            position: relative;
+            z-index: 2;
+            animation: fadeInDown 0.8s ease;
+            padding: 0 20px;
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .project-name {
+            font-size: 36px;
+            font-weight: 700;
+            color: var(--white);
+            margin-bottom: 10px;
+            text-shadow: 0 3px 15px rgba(0, 0, 0, 0.5);
+            letter-spacing: 2px;
+        }
+
+        .quote {
+            font-size: 16px;
+            font-style: italic;
+            color: rgba(255, 255, 255, 0.95);
+            font-weight: 400;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+            letter-spacing: 0.5px;
+            line-height: 1.6;
+        }
+
+        /* Login Card */
+        .login-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            border-radius: 35px;
+            padding: 40px 32px;
+            margin-top: 220px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3), 0 0 0 1px rgba(255, 255, 255, 0.1) inset;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* Back Button */
+        .back-button {
+            width: 45px;
+            height: 45px;
+            background: linear-gradient(135deg, var(--light-green), rgba(232, 245, 233, 0.6));
+            backdrop-filter: blur(10px);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 4px 15px rgba(45, 80, 22, 0.15);
+        }
+
+        .back-button:hover {
+            transform: translateX(-5px) scale(1.05);
+            background: linear-gradient(135deg, var(--accent-green), var(--light-green));
+            box-shadow: 0 6px 20px rgba(45, 80, 22, 0.25);
+        }
+
+        /* Card Header */
+        .card-header h1 {
+            font-size: 34px;
+            color: var(--dark-green);
+            margin-bottom: 8px;
+            font-weight: 700;
+            letter-spacing: -1px;
+            background: linear-gradient(135deg, var(--dark-green), var(--primary-green));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .subtitle {
+            color: var(--text-light);
+            font-size: 15px;
+            margin-bottom: 35px;
+            font-weight: 400;
+        }
+
+        /* Input Styles - Your exact design */
+        .input-container {
+            margin-bottom: 20px;
+        }
+
+        .input-wrapper {
+            display: flex;
+            align-items: center;
+            background: var(--light-green);
+            border-radius: 18px;
+            padding: 18px 20px;
+            border: 2px solid transparent;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+        }
+
+        .input-wrapper:focus-within {
+            background: var(--white);
+            border-color: var(--primary-green);
+            box-shadow: 0 0 0 4px rgba(45, 80, 22, 0.1);
+            transform: translateY(-2px);
+        }
+
+        .input-icon {
+            margin-right: 15px;
+            color: var(--primary-green);
+            font-size: 18px;
+        }
+
+        .input-content label {
+            display: block;
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--primary-green);
+            margin-bottom: 6px;
+            letter-spacing: 0.3px;
+        }
+
+        .input-content input {
+            width: 100%;
+            border: none;
+            background: transparent;
+            font-size: 15px;
+            font-weight: 500;
+            color: var(--text-dark);
+            outline: none;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .input-content input::placeholder {
+            color: #a5b5aa;
+        }
+
+        /* Toggle Password */
+        .toggle-password {
+            cursor: pointer;
+            color: var(--text-light);
+            transition: color 0.3s;
+            padding: 5px;
+        }
+
+        .toggle-password:hover {
+            color: var(--primary-green);
+        }
+
+        /* Options Row */
+        .options-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+
+        /* Custom Checkbox */
+        .remember-container {
+            display: flex;
+            align-items: center;
+            cursor: pointer;
+            user-select: none;
+            position: relative;
+        }
+
+        .remember-container input {
+            position: absolute;
+            opacity: 0;
+            cursor: pointer;
+        }
+
+        .checkmark {
+            position: relative;
+            height: 22px;
+            width: 22px;
+            background: var(--white);
+            border: 2px solid var(--primary-green);
+            border-radius: 6px;
+            margin-right: 10px;
+            transition: all 0.3s;
+        }
+
+        .remember-container:hover .checkmark {
+            background: var(--light-green);
+        }
+
+        .remember-container input:checked~.checkmark {
+            background: var(--primary-green);
+            border-color: var(--primary-green);
+        }
+
+        .checkmark:after {
+            content: "";
+            position: absolute;
+            display: none;
+            left: 7px;
+            top: 3px;
+            width: 5px;
+            height: 10px;
+            border: solid white;
+            border-width: 0 2px 2px 0;
+            transform: rotate(45deg);
+        }
+
+        .remember-container input:checked~.checkmark:after {
+            display: block;
+        }
+
+        .remember-text {
+            font-size: 14px;
+            color: var(--text-light);
+            font-weight: 500;
+        }
+
+        .forgot-link {
+            font-size: 14px;
+            color: var(--primary-green);
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+            position: relative;
+        }
+
+        .forgot-link:hover {
+            color: var(--secondary-green);
+        }
+
+        .forgot-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -2px;
+            left: 0;
+            background: var(--primary-green);
+            transition: width 0.3s;
+        }
+
+        .forgot-link:hover::after {
+            width: 100%;
+        }
+
+        /* Login Button */
+        .login-btn {
+            width: 100%;
+            padding: 18px;
+            background: linear-gradient(135deg, var(--primary-green) 0%, var(--secondary-green) 100%);
+            color: var(--white);
+            border: none;
+            border-radius: 50px;
+            font-size: 17px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 10px 30px rgba(45, 80, 22, 0.3);
+            letter-spacing: 0.5px;
+            position: relative;
+            overflow: hidden;
+            margin-bottom: 25px;
+        }
+
+        .login-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            transition: left 0.5s;
+        }
+
+        .login-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(45, 80, 22, 0.4);
+        }
+
+        .login-btn:hover::before {
+            left: 100%;
+        }
+
+        .login-btn:active {
+            transform: translateY(-1px);
+        }
+
+        .btn-loader {
+            display: none;
+        }
+
+        .login-btn.loading .btn-text {
+            display: none;
+        }
+
+        .login-btn.loading .btn-loader {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            border-top-color: var(--white);
+            animation: spin 0.8s linear infinite;
+        }
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        /* Sign Up Text */
+        .signup-text {
+            text-align: center;
+            font-size: 14px;
+            color: var(--text-light);
+            font-weight: 500;
+        }
+
+        .signup-text a {
+            color: var(--primary-green);
+            font-weight: 700;
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+
+        .signup-text a:hover {
+            color: var(--secondary-green);
+            text-decoration: underline;
+        }
+
+        /* Message Styles */
+        .message {
+            margin-top: 20px;
+            padding: 16px;
+            border-radius: 15px;
+            text-align: center;
+            font-size: 14px;
+            font-weight: 500;
+            display: none;
+            animation: slideUp 0.4s ease;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .message.success {
+            background: linear-gradient(135deg, #d4edda, #c3e6cb);
+            color: #155724;
+            border: 1px solid #c3e6cb;
+            display: block;
+        }
+
+        .message.error {
+            background: linear-gradient(135deg, #f8d7da, #f5c6cb);
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+            display: block;
+        }
+
+        /* Responsive */
+        @media (max-width: 480px) {
+            .container {
+                margin: 15px;
+                max-width: 100%;
+            }
+
+            .login-card {
+                padding: 35px 24px;
+                margin-top: 200px;
+            }
+
+            .background-section {
+                height: 320px;
+                top: -100px;
+            }
+
+            .card-header h1 {
+                font-size: 28px;
+            }
+
+            .project-name {
+                font-size: 28px;
+                letter-spacing: 1px;
+            }
+
+            .quote {
+                font-size: 14px;
+                padding: 0 15px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Animated Background -->
+    <div class="animated-background">
+        <div class="leaf leaf-1"></div>
+        <div class="leaf leaf-2"></div>
+        <div class="leaf leaf-3"></div>
+        <div class="leaf leaf-4"></div>
+        <div class="leaf leaf-5"></div>
+        <div class="leaf leaf-6"></div>
+    </div>
+
+    <div class="container">
+        <!-- Background Section with Plant Image -->
+        <div class="background-section">
+            <div class="plant-image-container">
+                <div class="plants-overlay"></div>
+                <div class="header-section">
+                    <h1 class="project-name">E-Green House</h1>
+                    <p class="quote">"Bringing nature to your doorstep"</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Login Card -->
+        <div class="login-card">
+            <div class="back-button" onclick="goBack()">
+                <i class="fas fa-arrow-left"></i>
+            </div>
+
+            <div class="card-header">
+                <h1>Login</h1>
+                <p class="subtitle">Welcome back! Please sign in</p>
+            </div>
+
+            <!-- Login Form -->
+            <form id="loginForm">
+                <!-- Email Input -->
+                <div class="input-container">
+                    <div class="input-wrapper">
+                        <div class="input-icon">
+                            <i class="fas fa-envelope"></i>
+                        </div>
+                        <div class="input-content">
+                            <label>Email</label>
+                            <input type="email" id="email" placeholder="Enter your email" required>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Password Input -->
+                <div class="input-container">
+                    <div class="input-wrapper">
+                        <div class="input-icon">
+                            <i class="fas fa-lock"></i>
+                        </div>
+                        <div class="input-content">
+                            <label>Password</label>
+                            <input type="password" id="password" placeholder="Enter your password" required>
+                        </div>
+                        <i class="fas fa-eye toggle-password" id="togglePassword" onclick="togglePassword()"
+                            style="cursor:pointer;"></i>
+                    </div>
+                </div>
+
+                <!-- Options Row -->
+                <div class="options-row">
+                    <label class="remember-container">
+                        <input type="checkbox" id="rememberMe">
+                        <span class="checkmark"></span>
+                        <span class="remember-text">Remember me</span>
+                    </label>
+                    <a href="#" class="forgot-link" onclick="showForgotPassword(event)">Forgot Password?</a>
+                </div>
+
+                <!-- Login Button -->
+                <button type="submit" class="login-btn" id="loginBtn">
+                    <span class="btn-text">Login</span>
+                    <span class="btn-loader"></span>
+                </button>
+            </form>
+
+            <!-- Signup Text -->
+            <div class="signup-text">
+                Don't have an account? <a href="#" onclick="showSignup(event)">Sign up</a>
+            </div>
+
+            <!-- Message Display -->
+            <div id="message" class="message"></div>
+        </div>
+    </div>
+
+    <script src="notifications.js"></script>
+    <script>
+function togglePassword() {
+    var passwordInput = document.getElementById('password');
+    var toggleIcon = document.getElementById('togglePassword');
+
+    if (passwordInput.type === 'password') {
+        passwordInput.type = 'text';
+        toggleIcon.classList.remove('fa-eye');
+        toggleIcon.classList.add('fa-eye-slash');
+    } else {
+        passwordInput.type = 'password';
+        toggleIcon.classList.remove('fa-eye-slash');
+        toggleIcon.classList.add('fa-eye');
+    }
+}
+
+// ✅ LOGIN CONNECTED TO BACKEND
+document.getElementById('loginForm').onsubmit = async function (e) {
+    e.preventDefault();
+
+    var email = document.getElementById('email').value.trim();
+    var password = document.getElementById('password').value.trim();
+    var messageDiv = document.getElementById('message');
+    var loginBtn = document.getElementById('loginBtn');
+
+    // Client-side validation
+    if (!email || !password) {
+        showToast('Required Fields', 'Please enter your email and password!', 'warning');
+        return;
+    }
+
+    // Email format check
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!emailRegex.test(email)) {
+        showToast('Invalid Email', 'Please enter a valid email address!', 'error');
+        return;
+    }
+
+    loginBtn.classList.add('loading');
+    messageDiv.style.display = 'none';
+
+    try {
+        const response = await fetch('/api/login', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ email, password })
+        });
+
+        const data = await response.json();
+
+        if (response.ok) {
+            // ✅ SAVE JWT TOKEN AND USER INFO
+            localStorage.setItem('token', data.token);
+            localStorage.setItem('user', JSON.stringify({
+                id: data.id,
+                name: data.name,
+                email: data.email,
+                role: data.role
+            }));
+
+            showToast('Success', 'Login successful!', 'success');
+
+            setTimeout(() => {
+                window.location.href = data.role === 'admin' ? 'admin.html' : 'home.html';
+            }, 1000);
+        } else {
+            throw new Error(data.message || 'Login failed');
+        }
+    } catch (error) {
+        showToast('Login Failed', error.message, 'error');
+    } finally {
+        loginBtn.classList.remove('loading');
+    }
+};
+
+// Utility functions
+function showForgotPassword(event) {
+    event.preventDefault();
+    showToast('Info', 'Password reset feature coming soon!', 'info');
+}
+
+function showSignup(event) {
+    event.preventDefault();
+    window.location.href = 'signup.html';
+}
+
+function goBack() {
+    window.history.back();
+}
+
+// Load saved email
+window.onload = function () {
+    var savedUser = localStorage.getItem('user');
+    if (savedUser) {
+        var user = JSON.parse(savedUser);
+        document.getElementById('email').value = user.email;
+        document.getElementById('rememberMe').checked = true;
+    }
+};
+</script>
+</body>
+
+</html>
+

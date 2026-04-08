@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>E-GREEN HOUSE - Home</title>
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="notifications.css">
+
+    <!-- Google Fonts -->
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-green: #2d5016;
+            --secondary-green: #4a7c59;
+            --dark-green: #1a3a2e;
+            --light-green: #e8f5e9;
+            --accent-green: #76c893;
+            --text-dark: #1a1a1a;
+            --text-light: #666666;
+            --white: #ffffff;
+            --shadow: rgba(45, 80, 22, 0.15);
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #0a2f1f 0%, #1a4d2e 50%, #2d5016 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Animated Floating Leaves Background */
+        .animated-background {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            overflow: hidden;
+            pointer-events: none;
+        }
+
+        .leaf {
+            position: absolute;
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, rgba(118, 200, 147, 0.3), rgba(45, 80, 22, 0.2));
+            clip-path: ellipse(40% 50% at 50% 50%);
+            animation: float 15s infinite ease-in-out;
+            opacity: 0.6;
+        }
+
+        .leaf-1 {
+            top: 10%;
+            left: 10%;
+            animation-delay: 0s;
+            animation-duration: 12s;
+        }
+
+        .leaf-2 {
+            top: 70%;
+            left: 20%;
+            animation-delay: 3s;
+            animation-duration: 15s;
+        }
+
+        .leaf-3 {
+            top: 30%;
+            right: 15%;
+            animation-delay: 6s;
+            animation-duration: 18s;
+        }
+
+        .leaf-4 {
+            bottom: 20%;
+            left: 40%;
+            animation-delay: 9s;
+            animation-duration: 14s;
+        }
+
+        .leaf-5 {
+            top: 50%;
+            right: 30%;
+            animation-delay: 12s;
+            animation-duration: 16s;
+        }
+
+        .leaf-6 {
+            bottom: 40%;
+            right: 10%;
+            animation-delay: 2s;
+            animation-duration: 13s;
+        }
+
+        @keyframes float {
+
+            0%,
+            100% {
+                transform: translateY(0) rotate(0deg);
+                opacity: 0.6;
+            }
+
+            25% {
+                transform: translateY(-30px) rotate(5deg);
+                opacity: 0.8;
+            }
+
+            50% {
+                transform: translateY(-60px) rotate(-5deg);
+                opacity: 0.4;
+            }
+
+            75% {
+                transform: translateY(-30px) rotate(3deg);
+                opacity: 0.7;
+            }
+        }
+
+        /* Main Container */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Header Section */
+        .header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 12px 30px;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            border-radius: 50px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+            animation: fadeInDown 0.6s ease;
+            width: 100%;
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Navigation Bar */
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: nowrap;
+        }
+
+        .nav-link {
+            text-decoration: none;
+            color: var(--dark-green);
+            font-weight: 500;
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            transition: all 0.3s;
+            padding: 8px 12px;
+            border-radius: 20px;
+            white-space: nowrap;
+        }
+
+        .nav-link:hover {
+            background: var(--light-green);
+            color: var(--primary-green);
+            transform: translateY(-2px);
+        }
+
+        .nav-link.admin-link {
+            background: #ffeeba;
+            color: #856404;
+        }
+
+        .nav-link.admin-link:hover {
+            background: #ffd700;
+        }
+
+        .logo {
+            font-size: 20px;
+            font-weight: 800;
+            color: var(--primary-green);
+            letter-spacing: 0.5px;
+            white-space: nowrap;
+            margin-right: 20px;
+        }
+
+        .cart-badge {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            background: #e74c3c;
+            color: white;
+            font-size: 12px;
+            font-weight: 700;
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Categories Section */
+        .categories-section {
+            animation: fadeInUp 1s ease;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .section-title {
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--white);
+            margin-bottom: 25px;
+            text-align: center;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+        }
+
+        /* Categories Grid */
+        .categories-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+
+        /* Category Card */
+        .category-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            border-radius: 25px;
+            padding: 30px 20px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .category-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(118, 200, 147, 0.2), transparent);
+            transition: left 0.5s;
+        }
+
+        .category-card:hover::before {
+            left: 100%;
+        }
+
+        .category-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 50px rgba(45, 80, 22, 0.3);
+        }
+
+        .card-icon {
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(135deg, var(--light-green), var(--accent-green));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            transition: all 0.3s;
+        }
+
+        .category-card:hover .card-icon {
+            transform: scale(1.1) rotate(10deg);
+        }
+
+        .card-icon i {
+            font-size: 32px;
+            color: var(--primary-green);
+        }
+
+        h3 {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--dark-green);
+            margin-bottom: 10px;
+        }
+
+        p {
+            font-size: 13px;
+            color: var(--text-light);
+            font-weight: 500;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .categories-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .nav-links {
+                display: none;
+                /* Hide top nav on mobile, would need a hamburger menu there for production, but keeping it simple for now or wrapping it */
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 10px;
+                margin-top: 15px;
+            }
+
+            .header {
+                flex-direction: column;
+            }
+
+            .nav-links {
+                display: flex;
+            }
+
+            .logo {
+                font-size: 20px;
+                margin-bottom: 10px;
+            }
+
+            .section-title {
+                font-size: 24px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                padding: 15px;
+            }
+
+            .header {
+                padding: 15px;
+            }
+
+            .category-card {
+                padding: 25px 15px;
+            }
+
+            .card-icon {
+                width: 60px;
+                height: 60px;
+            }
+
+            .card-icon i {
+                font-size: 28px;
+            }
+        }
+        .wishlist-link {
+    color: #e74c3c;
+}
+
+.wishlist-link:hover {
+    background: #ffe6e6;
+    transform: scale(1.1);
+}
+    </style>
+</head>
+
+<body>
+    <!-- Animated Background -->
+    <div class="animated-background">
+        <div class="leaf leaf-1"></div>
+        <div class="leaf leaf-2"></div>
+        <div class="leaf leaf-3"></div>
+        <div class="leaf leaf-4"></div>
+        <div class="leaf leaf-5"></div>
+        <div class="leaf leaf-6"></div>
+    </div>
+
+    <!-- Main Container -->
+    <div class="container">
+        <!-- Header / Top Navigation -->
+        <header class="header">
+            <h1 class="logo">🌿 E-GREEN HOUSE</h1>
+
+            <div class="nav-links" id="topNav">
+                <a href="home.html" class="nav-link"><i class="fas fa-home"></i> Home</a>
+                <a href="upload.html" class="nav-link"><i class="fas fa-upload"></i> Supply Plant</a>
+                <a href="submissions.html" class="nav-link"><i class="fas fa-list"></i> My Submissions</a>
+                <a href="profile.html" class="nav-link" title="My Profile"><i class="fas fa-user-circle"></i> Profile</a>
+                <a href="wishlist.html" class="nav-link" style="color:#e74c3c;"><i class="fas fa-heart"></i></a>
+                <a href="cart.html" class="nav-link" style="position: relative;"><i class="fas fa-shopping-cart"></i> <span id="cartBadge" class="cart-badge">0</span></a>
+                <a href="admin.html" class="nav-link admin-link" id="adminLink" style="display: none;"><i class="fas fa-shield-alt"></i> Admin</a>
+                <a href="#" onclick="logout(); return false;" class="nav-link" style="color:#c0392b;"><i class="fas fa-sign-out-alt"></i> Logout</a>
+            </div>
+        </header>
+
+        <!-- Categories -->
+        <div class="categories-section">
+            <h2 class="section-title">Plant Categories</h2>
+
+            <div class="categories-grid">
+                <!-- Medicinal -->
+                <div class="category-card" onclick="goToMedicinal()">
+                    <div class="card-icon"><i class="fas fa-leaf"></i></div>
+                    <h3>Medicinal Plants</h3>
+                    <p>Healing herbs & natural remedies</p>
+                </div>
+
+                <!-- Air Purifying -->
+                <div class="category-card" onclick="goToAirPurifying()">
+                    <div class="card-icon"><i class="fas fa-wind"></i></div>
+                    <h3>Air Purifying</h3>
+                    <p>Clean air, healthy home</p>
+                </div>
+
+                <!-- Beauty -->
+                <div class="category-card" onclick="goToBeauty()">
+                    <div class="card-icon"><i class="fas fa-spa"></i></div>
+                    <h3>Beauty Plants</h3>
+                    <p>Natural beauty essentials</p>
+                </div>
+
+                <!-- Gifting -->
+                <div class="category-card" onclick="goToGifting()">
+                    <div class="card-icon"><i class="fas fa-gift"></i></div>
+                    <h3>Gifting Plants</h3>
+                    <p>Perfect green gifts</p>
+                </div>
+
+                <!-- Fruit -->
+                <div class="category-card" onclick="goToFruit()">
+                    <div class="card-icon"><i class="fas fa-apple-alt"></i></div>
+                    <h3>Fruit Plants</h3>
+                    <p>Fresh fruits at home</p>
+                </div>
+
+                <!-- Lucky / Vastu -->
+                <div class="category-card" onclick="goToVasthu()">
+                    <div class="card-icon"><i class="fas fa-clover"></i></div>
+                    <h3>Lucky / Vastu Plants</h3>
+                    <p>Bring good fortune</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Removed Hidden Side Menu & Overlay -->
+
+    <script src="notifications.js"></script>
+    <script>
+        // Removed toggleMenu logic as we now use Top Navigation
+
+        // ============================================
+// CATEGORY NAVIGATION (FIXED)
+// ============================================
+
+function goToMedicinal() {
+    window.location.href = "medicinal.html";   // medicinal
+}
+
+function goToAirPurifying() {
+    window.location.href = "air.html";
+}
+
+function goToBeauty() {
+    window.location.href = "beauty.html";
+}
+
+function goToGifting() {
+    window.location.href = "gift.html";
+}
+
+function goToFruit() {
+    window.location.href = "fruits.html";
+}
+
+function goToVasthu() {
+    window.location.href = "vasthu.html";
+}
+        // ============================================
+
+        function logout() {
+            if (confirm('Are you sure you want to logout?')) {
+                localStorage.removeItem('token');
+                localStorage.removeItem('user');
+                localStorage.removeItem('cart');
+                showToast('Success', 'Logged out successfully', 'success');
+                setTimeout(() => window.location.href = 'login.html', 1000);
+            }
+        }
+
+        // ============================================
+        // UPDATE CART BADGE
+        // ============================================
+        function updateCartBadge() {
+            var cart = JSON.parse(localStorage.getItem('cart')) || [];
+            var badge = document.getElementById('cartBadge');
+            if (badge) {
+                badge.textContent = cart.length;
+            }
+        }
+
+        // ============================================
+        // PAGE LOAD
+        // ============================================
+        window.onload = function () {
+            // Check login
+            const token = localStorage.getItem('token');
+            const user = JSON.parse(localStorage.getItem('user'));
+
+            if (!token || !user) {
+                window.location.href = 'login.html';
+            }
+
+            // Show admin link only if user is admin
+            if (user && user.role === 'admin') {
+                document.getElementById('adminLink').style.display = 'flex';
+            }
+
+            // Update cart badge
+            updateCartBadge();
+        }
+    </script>
+</body>
+
+</html>
+

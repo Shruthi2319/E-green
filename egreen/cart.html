@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<title>My Cart | E-Green House</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link rel="stylesheet" href="notifications.css">
+
+<style>
+body {
+  font-family: 'Poppins', sans-serif;
+  margin: 0;
+  background: #f4f8f5;
+}
+
+/* HEADER */
+header {
+  background: #2e7d32;
+  color: white;
+  padding: 15px;
+  text-align: center;
+  position: relative;
+}
+
+.back-btn {
+  position: absolute;
+  left: 15px;
+  top: 15px;
+  border: none;
+  background: white;
+  color: #2e7d32;
+  padding: 6px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+/* CART ICON */
+.cart-icon{
+  position:absolute;
+  right:15px;
+  top:15px;
+  background:white;
+  color:#2e7d32;
+  padding:6px 12px;
+  border-radius:20px;
+  font-weight:600;
+  cursor:pointer;
+}
+
+/* CONTAINER */
+.container {
+  padding: 20px;
+}
+
+/* CART ITEM */
+.cart-item {
+  background: white;
+  padding: 15px;
+  margin-bottom: 15px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  justify-content: space-between;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+/* IMAGE */
+.cart-item img{
+  width:70px;
+  height:70px;
+  object-fit:cover;
+  border-radius:10px;
+}
+
+/* ITEM INFO */
+.item-info{
+  flex:1;
+}
+
+.item-info h4 {
+  margin: 0;
+}
+
+.item-info p {
+  margin: 4px 0;
+  color: #2e7d32;
+  font-weight: 600;
+}
+
+/* QUANTITY */
+.quantity {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 5px;
+}
+
+.quantity button {
+  background: #2e7d32;
+  color: white;
+  border: none;
+  padding: 4px 10px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+/* REMOVE BUTTON */
+.remove-btn {
+  background: #c62828;
+  color: white;
+  border: none;
+  padding: 6px 10px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+/* TOTAL */
+.total {
+  background: white;
+  padding: 15px;
+  border-radius: 12px;
+  text-align: right;
+  font-size: 18px;
+  font-weight: 600;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+/* CHECKOUT */
+.checkout {
+  margin-top: 20px;
+  text-align: right;
+}
+
+.checkout button {
+  background: #2e7d32;
+  color: white;
+  border: none;
+  padding: 10px 18px;
+  border-radius: 6px;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+/* EMPTY */
+.empty {
+  text-align: center;
+  padding: 50px;
+  font-size: 18px;
+  color: #777;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <button class="back-btn" onclick="window.location.href='home.html'">← Home</button>
+  <h2>🛒 My Cart</h2>
+
+  <!-- CLICKABLE CART ICON -->
+  <div class="cart-icon" onclick="window.location.href='cart.html'">
+    🛒 <span id="cartCount">0</span>
+  </div>
+</header>
+
+<div class="container" id="cartContainer"></div>
+
+<script src="notifications.js"></script>
+<script>
+let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+/* UPDATE CART COUNT */
+function updateCartCount(){
+  let count = cart.reduce((sum,item)=> sum + (item.quantity || 1),0);
+  document.getElementById("cartCount").innerText = count;
+}
+
+/* RENDER CART */
+function renderCart() {
+  const container = document.getElementById("cartContainer");
+  container.innerHTML = "";
+
+  if (cart.length === 0) {
+    container.innerHTML = "<div class='empty'>Your cart is empty 🌱</div>";
+    updateCartCount();
+    return;
+  }
+
+  let total = 0;
+
+  cart.forEach((item, index) => {
+    let qty = item.quantity || 1;
+    total += item.price * qty;
+
+    container.innerHTML += `
+      <div class="cart-item">
+        <img src="${item.image}" alt="${item.name}">
+        
+        <div class="item-info">
+          <h4>${item.name}</h4>
+          <p>₹${item.price}</p>
+
+          <div class="quantity">
+            <button onclick="decreaseQty(${index})">-</button>
+            <span>${qty}</span>
+            <button onclick="increaseQty(${index})">+</button>
+          </div>
+        </div>
+
+        <button class="remove-btn" onclick="removeItem(${index})">Remove</button>
+      </div>
+    `;
+  });
+
+  container.innerHTML += `
+    <div class="total">Total: ₹${total}</div>
+    <div class="checkout">
+      <button onclick="checkout()">Checkout</button>
+    </div>
+  `;
+
+  updateCartCount();
+}
+
+/* INCREASE */
+function increaseQty(index){
+  cart[index].quantity = (cart[index].quantity || 1) + 1;
+  updateCart();
+}
+
+/* DECREASE */
+function decreaseQty(index){
+  if((cart[index].quantity || 1) > 1){
+    cart[index].quantity--;
+  } else {
+    cart.splice(index,1);
+  }
+  updateCart();
+}
+
+/* REMOVE */
+function removeItem(index) {
+  cart.splice(index, 1);
+  updateCart();
+}
+
+/* UPDATE */
+function updateCart(){
+  localStorage.setItem("cart", JSON.stringify(cart));
+  renderCart();
+}
+
+/* CHECKOUT */
+function checkout() {
+  if (cart.length === 0) {
+    showToast('Empty Cart', "Your cart is empty!", 'warning');
+    return;
+  }
+  window.location.href = "checkout.html?mode=cart";
+}
+
+renderCart();
+</script>
+
+</body>
+</html>
+

@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>E-Green House - Complete Plant Collection</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+* { margin:0; padding:0; box-sizing:border-box; font-family:'Poppins',sans-serif; }
+body { background:#f4f8f5; }
+header { background:#2e7d32; color:#fff; padding:25px; text-align:center; box-shadow:0 4px 12px rgba(0,0,0,0.1); }
+nav { background:#fff; padding:15px 20px; box-shadow:0 2px 10px rgba(0,0,0,0.1); position:sticky; top:0; z-index:100; }
+.nav-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(120px,1fr)); gap:10px; max-width:1200px; margin:0 auto; }
+.nav-btn { background:#2e7d32; color:#fff; border:none; padding:12px; border-radius:10px; cursor:pointer; font-weight:600; transition:all 0.3s; }
+.nav-btn.active, .nav-btn:hover { background:#1b5e20; transform:translateY(-2px); }
+h1 { font-size:28px; margin-bottom:8px; }
+.subtitle { font-size:14px; opacity:0.9; }
+
+/* Controls */
+.controls { background:#fff; padding:25px; margin:20px; border-radius:16px; box-shadow:0 4px 20px rgba(0,0,0,0.08); }
+.search-container { position:relative; margin-bottom:20px; }
+.search-box { width:100%; padding:16px 20px 16px 55px; border:2px solid #e0e0e0; border-radius:12px; font-size:16px; transition:all 0.3s; }
+.search-box:focus { outline:none; border-color:#2e7d32; box-shadow:0 0 0 3px rgba(46,125,50,0.1); }
+.search-icon { position:absolute; left:20px; top:50%; transform:translateY(-50%); color:#2e7d32; font-size:20px; }
+.filter-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(140px,1fr)); gap:12px; }
+
+/* Stats & Cart */
+.stats-cart { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:20px; margin-top:20px; }
+.stat { text-align:center; }
+.stat-number { font-size:22px; font-weight:700; color:#2e7d32; }
+.stat-label { font-size:12px; color:#666; }
+.cart-btn { background:#ff6b35; color:#fff; border:none; padding:12px 24px; border-radius:25px; font-weight:600; cursor:pointer; transition:all 0.3s; display:flex; align-items:center; gap:8px; }
+.cart-btn:hover { background:#e55a2b; transform:translateY(-2px); }
+
+/* Plants Grid */
+.plants-grid { padding:25px; display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:25px; max-width:1400px; margin:0 auto; }
+.plant-card { background:#fff; border-radius:16px; overflow:hidden; box-shadow:0 8px 32px rgba(0,0,0,0.12); transition:all 0.4s; cursor:pointer; }
+.plant-card:hover { transform:translateY(-10px); box-shadow:0 20px 60px rgba(46,125,50,0.25); }
+.plant-image { width:100%; height:200px; object-fit:cover; }
+.plant-info { padding:20px; }
+.plant-name { font-size:18px; font-weight:700; color:#2e7d32; margin-bottom:8px; }
+.category-tag { display:inline-block; background:linear-gradient(135deg,#2e7d32,#4caf50); color:#fff; padding:6px 14px; border-radius:20px; font-size:12px; font-weight:600; margin-bottom:12px; }
+.price { font-size:20px; font-weight:700; color:#2e7d32; margin-bottom:15px; }
+.benefits { font-size:13px; color:#666; line-height:1.5; margin-bottom:20px; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
+.add-cart { background:#28a745; color:#fff; border:none; width:100%; padding:12px; border-radius:10px; font-weight:600; cursor:pointer; transition:all 0.3s; }
+.add-cart:hover { background:#218838; transform:translateY(-2px); }
+.add-cart.in-cart { background:#ffc107; color:#212529; }
+
+/* Cart Modal */
+.cart-modal { display:none; position:fixed; inset:0; background:rgba(0,0,0,0.5); z-index:1000; justify-content:center; align-items:center; }
+.cart-content { background:#fff; width:90%; max-width:600px; max-height:80vh; overflow-y:auto; border-radius:16px; position:relative; }
+.cart-header { padding:25px; background:#2e7d32; color:#fff; text-align:center; border-radius:16px 16px 0 0; }
+.cart-items { padding:20px; }
+.cart-item { display:flex; gap:15px; padding:15px; border-bottom:1px solid #eee; align-items:center; }
+.cart-item img { width:60px; height:60px; object-fit:cover; border-radius:8px; }
+.cart-item-info h4 { margin-bottom:5px; font-size:16px; }
+.cart-item-info p { color:#666; font-size:14px; }
+.quantity { display:flex; align-items:center; gap:10px; margin:10px 0; }
+.qty-btn { background:#f0f0f0; border:none; width:32px; height:32px; border-radius:50%; cursor:pointer; display:flex; align-items:center; justify-content:center; }
+.total { padding:20px; border-top:2px solid #eee; text-align:center; }
+.total-price { font-size:24px; font-weight:700; color:#2e7d32; margin-bottom:15px; }
+.checkout-btn { background:#28a745; color:#fff; border:none; width:100%; padding:15px; border-radius:10px; font-size:18px; font-weight:600; cursor:pointer; }
+.close-cart { position:absolute; top:15px; right:20px; font-size:28px; cursor:pointer; color:#fff; }
+
+/* Responsive */
+@media (max-width:768px) {
+  .filter-grid { grid-template-columns:repeat(2,1fr); }
+  .stats-cart { flex-direction:column; text-align:center; }
+  .plants-grid { padding:15px; gap:20px; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); }
+}
+</style>
+</head>
+<body>
+<header>
+  <h1><i class="fas fa-seedling"></i> E-Green House</h1>
+  <p class="subtitle">Premium Plants Delivered to Your Door</p>
+</header>
+
+<nav>
+  <div class="nav-grid">
+    <button class="nav-btn active" data-category="all"><i class="fas fa-th"></i> All Plants</button>
+    <button class="nav-btn" data-category="medicinal"><i class="fas fa-capsules"></i> Medicinal</button>
+    <button class="nav-btn" data-category="air"><i class="fas fa-wind"></i> Air Purifying</button>
+    <button class="nav-btn" data-category="beauty"><i class="fas fa-spa"></i> Beauty</button>
+    <button class="nav-btn" data-category="lucky"><i class="fas fa-gem"></i> Lucky Vastu</button>
+    <button class="nav-btn" data-category="gifting"><i class="fas fa-gift"></i> Gifting</button>
+    <button class="nav-btn" data-category="fruit"><i class="fas fa-apple-alt"></i> Fruit</button>
+  </div>
+</nav>
+
+<div class="controls">
+  <div class="search-container">
+    <i class="fas fa-search search-icon"></i>
+    <input type="text" class="search-box" id="searchBox" placeholder="Search 60+ premium plants...">
+  </div>
+  
+  <div class="filter-grid" id="filterButtons">
+    <button class="filter-btn active" data-price="all">All Prices</button>
+    <button class="filter-btn" data-price="under200">Under ₹200</button>
+    <button class="filter-btn" data-price="200-500">₹200-500</button>
+    <button class="filter-btn" data-price="500plus">₹500+</button>
+  </div>
+  
+  <div class="stats-cart">
+    <div class="stat">
+      <div class="stat-number" id="totalPlants">60</div>
+      <div class="stat-label">Total Plants</div>
+    </div>
+    <div class="stat">
+      <div class="stat-number" id="visiblePlants">60</div>
+      <div class="stat-label">Showing</div>
+    </div>
+    <div class="stat">
+      <div class="stat-number" id="cartCount">0</div>
+      <div class="stat-label">In Cart</div>
+    </div>
+    <button class="cart-btn" onclick="toggleCart()">
+      <i class="fas fa-shopping-cart"></i>
+      <span id="cartBadge">0</span>
+    </button>
+  </div>
+</div>
+
+<div class="plants-grid" id="plantsGrid"></div>
+
+<!-- CART MODAL -->
+<div class="cart-modal" id="cartModal">
+  <div class="cart-content">
+    <div class="cart-header">
+      <h2><i class="fas fa-shopping-cart"></i> Your Cart</h2>
+      <span class="close-cart" onclick="toggleCart()">&times;</span>
+    </div>
+    <div class="cart-items" id="cartItems"></div>
+    <div class="total">
+      <div class="total-price" id="cartTotal">₹0</div>
+      <button class="checkout-btn" onclick="checkout()">Proceed to Checkout</button>
+    </div>
+  </div>
+</div>
+
+<script>
+let cart = [];
+let allPlantsData = [];
+let currentPlants = [];
+
+// COMPLETE PLANT DATABASE - 60+ PLANTS
+const plantDatabase = {
+  medicinal: [
+    {name:"Holy Tulsi", price:299, image:"https://images.unsplash.com/photo-1585201828646-9d7d7c9dd715?w=400&q=80", benefits:"Immunity booster, respiratory health, stress relief", category:"medicinal"},
+    {name:"Aloe Vera", price:199, image:"https://images.unsplash.com/photo-1574281663883-32d827ee3c79?w=400&q=80", benefits:"Skin healing, digestion aid, anti-inflammatory", category:"medicinal"},
+    {name:"Ashwagandha", price:399, image:"https://images.unsplash.com/photo-1585201828646-9d7d7c9dd715?w=400&q=80", benefits:"Stress relief, energy boost, sleep improvement", category:"medicinal"},
+    {name:"Neem Plant", price:349, image:"https://images.unsplash.com/photo-1573607508136-76882873b19f?w=400&q=80", benefits:"Blood purifier, skin care, insect repellent", category:"medicinal"},
+    {name:"Giloy", price:249, image:"https://rukminim2.flixcart.com/image/480/640/xif0q/plant-sapling/i/j/i/no-biennial-yes-aloevera-live-plant-medicinal-live-plant-a60-original-imagtztdwpfgqwzv.jpeg?q=90", benefits:"Immunity, fever control, detoxification", category:"medicinal"},
+    {name:"Mint", price:149, image:"https://images.unsplash.com/photo-1585201828646-9d7d7c9dd715?w=400&q=80", benefits:"Digestion, fresh breath, headaches", category:"medicinal"},
+    {name:"Lemongrass", price:199, image:"https://m.media-amazon.com/images/I/61LU65oCAFL._AC_UF1000,1000_QL80_.jpg", benefits:"Stomach issues, fever, anxiety relief", category:"medicinal"},
+    {name:"Curry Leaf", price:179, image:"https://rukminim2.flixcart.com/image/480/640/k2zlkcw0/plant-sapling/p/n/i/1-healthy-plant-ht-12-inches-1-premium-plant-gifting-original-imaf7h9j9zcqhzyh.jpeg?q=90", benefits:"Hair growth, digestion, diabetes control", category:"medicinal"},
+    {name:"Ginger", price:229, image:"https://m.media-amazon.com/images/I/71z4dJMMBmL.jpg", benefits:"Nausea relief, cold, digestion", category:"medicinal"},
+    {name:"Brahmi", price:279, image:"https://rukminim2.flixcart.com/image/480/640/xif0q/plant-sapling/i/j/i/no-biennial-yes-aloevera-live-plant-medicinal-live-plant-a60-original-imagtztdwpfgqwzv.jpeg?q=90", benefits:"Memory boost, stress, hair growth", category:"medicinal"}
+  ],
+  air: [
+    {name:"Snake Plant", price:299, image:"https://m.media-amazon.com/images/I/61LU65oCAFL._AC_UF1000,1000_QL80_.jpg", benefits:"Night oxygen, toxin removal, low maintenance", category:"air"},
+    {name:"Areca Palm", price:499, image:"https://rukminim2.flixcart.com/image/480/640/l2z26q80/plant-sapling/w/q/w/yes-perennial-yes-areca-plant-1-decorate-the-world-original-image6gpm55fdp4h.jpeg?q=90", benefits:"CO2 removal, humidifier, air quality", category:"air"},
+    {name:"Peace Lily", price:349, image:"https://m.media-amazon.com/images/I/51DjUbrhd4L._AC_UF1000,1000_QL80_.jpg", benefits:"Mold reduction, humidity control, allergies", category:"air"},
+    {name:"Money Plant", price:199, image:"https://theaffordableorganicstore.com/cdn/shop/files/39.jpg?v=1744630674", benefits:"Pollutant removal, oxygen boost, easy growth", category:"air"},
+    {name:"Spider Plant", price:249, image:"https://images.unsplash.com/photo-1605810132246-8b1b4616f6e5?w=400&q=80", benefits:"Formaldehyde removal, pet safe, fast growth", category:"air"},
+    {name:"Boston Fern", price:399, image:"https://m.media-amazon.com/images/I/71mSY-wnDfL._AC_UF1000,1000_QL80_.jpg", benefits:"Humidity control, air purification, elegant", category:"air"},
+    {name:"Bamboo Palm", price:449, image:"https://rukminim2.flixcart.com/image/480/640/xif0q/plant-sapling/i/j/i/no-biennial-yes-aloevera-live-plant-medicinal-live-plant-a60-original-imagtztdwpfgqwzv.jpeg?q=90", benefits:"Benzene removal, tropical look, low light", category:"air"},
+    {name:"English Ivy", price:279, image:"https://images.unsplash.com/photo-1585201828646-9d7d7c9dd715?w=400&q=80", benefits:"Mold control, allergies, hanging plant", category:"air"},
+    {name:"Chrysanthemum", price:299, image:"https://m.media-amazon.com/images/I/61LU65oCAFL._AC_UF1000,1000_QL80_.jpg", benefits:"Benzene, ammonia removal, colorful", category:"air"},
+    {name:"Dracaena", price:349, image:"https://rukminim2.flixcart.com/image/480/640/k2zlkcw0/plant-sapling/p/n/i/1-healthy-plant-ht-12-inches-1-premium-plant-gifting-original-imaf7h9j9zcqhzyh.jpeg?q=90", benefits:"Formaldehyde, trichloroethylene removal", category:"air"}
+  ],
+  beauty: [
+    {name:"Hibiscus", price:249, image:"https://images.unsplash.com/photo-1561709160-aeeaeeb6ad58?w=400&q=80", benefits:"Hair growth, dandruff control, conditioner", category:"beauty"},
+    {name:"Rose", price:399, image:"https://images.unsplash.com/photo-1589986897608-8bd6f9d9dbb2?w=400&q=80", benefits:"Anti-aging, skin brightening, acne treatment", category:"beauty"},
+    {name:"Aloe Vera", price:199, image:"https://images.unsplash.com/photo-1574281663883-32d827ee3c79?w=400&q=80", benefits:"Moisturizer, sunburn relief, anti-inflammatory", category:"beauty"},
+    {name:"Lavender", price:349, image:"https://images.unsplash.com/photo-1456520427410-859921d7a3c7?w=400&q=80", benefits:"Stress relief, acne fighting, scar healing", category:"beauty"},
+    {name:"Jasmine", price:299, image:"https://images.unsplash.com/photo-1588859879487-37a9a7d179a6?w=400&q=80", benefits:"Skin brightening, anti-aging, toner", category:"beauty"},
+    {name:"Henna", price:179, image:"https://images.unsplash.com/photo-1605491253386-cd08e37ee5ec?w=400&q=80", benefits:"Natural hair color, dandruff control", category:"beauty"},
+    {name:"Fenugreek", price:149, image:"https://images.unsplash.com/photo-1609995266887-cd0c5b46867e?w=400&q=80", benefits:"Hair growth, prevents hairfall, shine", category:"beauty"},
+    {name:"Turmeric", price:229, image:"https://images.unsplash.com/photo-1585201828646-9d7d7c9dd715?w=400&q=80", benefits:"Anti-inflammatory, skin brightening", category:"beauty"},
+    {name:"Lemon Balm", price:279, image:"https://images.unsplash.com/photo-1612872358069-55f4711e8d8e?w=400&q=80", benefits:"Acne treatment, skin soothing", category:"beauty"},
+    {name:"Chamomile", price:199, image:"https://images.unsplash.com/photo-1589924691995-400dc9ecc0af?w=400&q=80", benefits:"Gentle cleanser, calming toner", category:"beauty"}
+  ],
+  lucky: [
+    {name:"Lucky Bamboo", price:299, image:"https://m.media-amazon.com/images/I/71mSY-wnDfL._AC_UF1000,1000_QL80_.jpg", benefits:"Good fortune, career growth", category:"lucky"},
+    {name:"Jade Plant", price:349, image:"https://m.media-amazon.com/images/I/61LU65oCAFL._AC_UF1000,1000_QL80_.jpg", benefits:"Money magnet, financial luck", category:"lucky"},
+    {name:"Tulsi Plant", price:249, image:"https://images.unsplash.com/photo-1585201828646-9d7d7c9dd715?w=400&q=80", benefits:"Spiritual protection, positive vibes", category:"lucky"},
+    {name:"Money Plant", price:199, image:"https://theaffordableorganicstore.com/cdn/shop/files/39.jpg?v=1744630674", benefits:"Wealth attraction, prosperity", category:"lucky"},
+    {name:"Bamboo Palm", price:449, image:"https://rukminim2.flixcart.com/image/480/640/xif0q/plant-sapling/i/j/i/no-biennial-yes-aloevera-live-plant-medicinal-live-plant-a60-original-imagtztdwpfgqwzv.jpeg?q=90", benefits:"Positive energy, growth", category:"lucky"},
+    {name:"Peacock Plant", price:399, image:"https://m.media-amazon.com/images/I/51DjUbrhd4L._AC_UF1000,1000_QL80_.jpg", benefits:"Beauty + prosperity", category:"lucky"},
+    {name:"Crystal Plant", price:499, image:"https://images.unsplash.com/photo-1585952687814-8918e5f81a15?w=400&q=80", benefits:"Energy cleansing, vastu", category:"lucky"},
+    {name:"Lotus Plant", price:599, image:"https://m.media-amazon.com/images/I/71z4dJMMBmL.jpg", benefits:"Spiritual growth, purity", category:"lucky"},
+    {name:"Pachira Aquatica", price:449, image:"https://rukminim2.flixcart.com/image/480/640/k2zlkcw0/plant-sapling/p/n/i/1-healthy-plant-ht-12-inches-1-premium-plant-gifting-original-imaf7h9j9zcqhzyh.jpeg?q=90", benefits:"Money tree, fortune", category:"lucky"},
+    {name:"Zamioculcas", price:399, image:"https://m.media-amazon.com/images/I/61LU65oCAFL._AC_UF1000,1000_QL80_.jpg", benefits:"ZZ plant, everlasting luck", category:"lucky"}
+  ],
+   gifting: [
+  {name:"Money Plant", price:199,  image:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQfDDDEFWuyl-ILTWQChBiz32VW4AVnJ36AZg&s",benefits:["Wealth & Prosperity","Housewarming gift","Low maintenance","Air purifier","Symbol of growth"],careTips:["Indirect light","Water weekly","Hanging basket","Easy for beginners","Prune regularly"]},
+  {name:"Lucky Bamboo", price:299, image:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQxxRwRCV_V_qJDNBdbzcaXu-6yIHf52CVG-w&s",benefits:["Good fortune","Office desk gift","3/5 stalks luck","Minimal care","Corporate gifting"],careTips:["Low light","Change water weekly","No soil needed","Gift ready","Long lasting"]},
+  {name:"Orchid", price:599, image:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTlXc6hZ1_Gxck5shQXzsjOVl7P3wLgrr53cg&s",benefits:["Elegant luxury","Birthday special","Long blooming","Sophisticated gift","Exotic beauty"],careTips:["Bright indirect light","Water weekly","Orchid bark","Bloom 2-3 months","Premium pots"]},
+  {name:"Rose Plant", price:399,image:"https://lucknownursery.com/wp-content/uploads/2020/09/ros1-1.jpg",benefits:["Romance & Love","Anniversary gift","Fragrant blooms","Classic choice","Expresses emotion"],careTips:["6+ hours sunlight","Water deeply","Rich soil","Deadhead flowers","Gift with pot"]},
+  {name:"Peace Lily", price:349, image:"https://m.media-amazon.com/images/I/51DjUbrhd4L._AC_UF1000,1000_QL80_.jpg",benefits:["Harmony & Peace","Sympathy gift","White flowers","Air purifier","Calming presence"],careTips:["Low light","Moist soil","White blooms","Pet caution","Clean leaves regularly"]},
+  {name:"Succulent Garden", price:449,  image:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTqlxkJWHT0sLbteM17pSOIES4LCHnpihXgEg&s", benefits:["Trendy modern","Corporate gifting","Minimal care","Desk/tabletop","Multiple varieties"],careTips:["Bright light","Water sparingly","Well-drained soil","Assorted collection","Decorative pots"] },
+  {name:"Jade Plant", price:349,  image:"https://kyari.co/cdn/shop/files/1_558289bb-b9ef-423c-a061-4a1042511bce.jpg?v=1767789510&width=480", benefits:["Money plant","Business success","Longevity symbol","Office gift","Compact size"],careTips:["Bright light","Water sparingly","Succulent soil","Lucky charm","Slow growing"]},
+  {name:"Anthurium", price:499, image:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQGWOX0s0gATOqUnwjjkPFzFFre-q6ndMSL0Q&s", benefits:["Exotic flowers","Valentine's gift","Red heart blooms","Long lasting","Unique appearance"],careTips:["Bright indirect light","Moist soil","Heart shaped spathes","Humid environment","Premium gift"]},
+  {name:"Bonsai Ficus", price:1199, image:"https://abanahomes.com/cdn/shop/files/AbanaHomesChineseElmBonsaiTree4YearsOld30cm.png?v=1766290970&width=493",benefits:["Zen meditation","Premium gifting","Artistic value","Office decor","Spiritual gift"],careTips:["Bright light","Water carefully","Prune regularly","Miniature tree","Wired branches"]},
+  {name:"Terrarium Kit", price:599, image:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQBmLdAWHGjlLUibiAW7C_nmS6FJ-FK-IBnLA&s",benefits:["DIY experience","Interactive gift","Modern decor","Educational","Glass enclosure"],careTips:["Indirect light","Closed system","Self watering","Mini ecosystem","Creative gifting"]}
+],
+fruit: [
+  {name:"Lemon Tree", price:349,   image:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSEkYDtXd5VBgiIgGLsWzSFFc4jEL8fj-1OOA&s", benefits:["Daily vitamin C","Easy to grow","Indoor/outdoor","Year-round harvest","Kitchen essential"],  careTips:["Full sunlight","Water regularly","Well-drained soil","Fertilize monthly","Prune lightly"] },
+  {name:"Mosambi (Sweet Lime)", price:399, image:"https://tiimg.tistatic.com/fp/1/009/183/mosambi-fruit-plants-139.jpg", benefits:["Sweet juicy fruit","High vitamin C","Digestive aid","Refreshing juice","Container friendly"], careTips:["Bright sunlight","Regular watering","Citrus fertilizer","Good drainage","Protect from frost"] },
+  {name:"Guava Plant", price:449,  image:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSULbMRfMOJKL6pXHSNEsx5AWWwyxLITxcgtw&s", benefits:["Rich in antioxidants","Vitamin C boost","Fast fruiting","Tropical delight","Homegrown guava"],careTips:["Full sun","Deep watering","Organic manure","Prune after harvest","Space 8-10 ft"] },
+  {name:"Pomegranate", price:499,  image:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRUd36njlMNOiecF2pKbjk6sIbrH9flc-xp-Q&s", benefits:["Superfood antioxidant","Heart health","Juicy seeds","Long fruiting season","Drought tolerant"], careTips:["Full sunlight","Moderate water","Well-drained soil","Prune in winter","Fruit in 2-3 years"] },
+  {name:"Papaya Dwarf", price:299,  image:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSh9_-pXjoVm2cU5fG7wEsbW-KfaU1t3niIxw&s",  benefits:["Fast fruiting (9 months)","Vitamin A & C","Enzyme rich","Easy balcony plant","Continuous harvest"], careTips:["Full sun","Regular water","Rich soil","Space 4-5 ft","Male/female plants"] },
+  {name:"Banana G9", price:599,  image:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTWTctL_AQUJWkChvLVvL82NCiJ_PjXWGaF3w&s",  benefits:["Homegrown bananas","Potassium rich","Quick growth","Bunch production","Tropical favorite"], careTips:["Full sunlight","Heavy feeder","Rich compost","Large pot 15 gal","Support bunch"] },
+  {name:"Fig Dwarf", price:549,  image:"https://cdn.shopify.com/s/files/1/0632/2526/6422/files/o1rtos0oj5unv1i5znnqru3jqr7w.jpg?v=1763526503&width=1200", benefits:["Sweet fresh figs","Calcium rich","Mediterranean diet","Container variety","Early fruiting"], careTips:["Bright sunlight","Moderate water","Well-drained soil","Winter protection","Prune annually"]},
+  {name:"Strawberry Plant", price:249,   image:"https://strawberryplants.org/wp-content/uploads/Growing-Strawberries-in-Containers-featured.jpg", benefits:["Sweet berries","Vitamin C","Hanging baskets","Continuous harvest","Indoor possible"], careTips:["6+ hours sun","Moist soil","Straw mulch","Pinch runners","Cool climate"] },
+  {name:"Blueberry Bush", price:699,  image:"https://www.seedworldusa.com/cdn/shop/files/1G-Blueberry-Grower-Pot-1005x1024_2048x.png?v=1762440460", benefits:["Superfood berries","Antioxidant rich","Acidic soil lover","Long harvest season","North facing"], careTips:["Morning sun","Acidic soil pH 4.5","Regular water","Mulch heavily","2 plants minimum"]},
+  {name:"Dwarf Mango", price:799, image:"https://exoticflora.in/cdn/shop/products/WhatsAppImage2022-09-17at10.50.09AM_900x.jpg?v=1761981153",benefits:["Homegrown mangoes","Vitamin A","Container variety","Tropical luxury","Fruit in 3-4 years"],careTips:["Full hot sun","Well-drained soil","Citrus fertilizer","Large container","Prune shape"]}
+]
+}
+

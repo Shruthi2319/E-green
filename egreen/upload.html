@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>E-Green House - Supply Plant</title>
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="notifications.css">
+
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-green: #2d5016;
+            --secondary-green: #4a7c59;
+            --dark-green: #1a3a2e;
+            --light-green: #e8f5e9;
+            --accent-green: #76c893;
+            --text-dark: #1a1a1a;
+            --text-light: #666666;
+            --white: #ffffff;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #0a2f1f 0%, #1a4d2e 50%, #2d5016 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            padding: 40px 20px;
+        }
+
+        .animated-background {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            overflow: hidden;
+            pointer-events: none;
+        }
+
+        .leaf {
+            position: absolute;
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, rgba(118, 200, 147, 0.3), rgba(45, 80, 22, 0.2));
+            clip-path: ellipse(40% 50% at 50% 50%);
+            animation: float 15s infinite ease-in-out;
+            opacity: 0.6;
+        }
+
+        .leaf-1 {
+            top: 10%;
+            left: 10%;
+            animation-delay: 0s;
+        }
+
+        .leaf-2 {
+            top: 70%;
+            left: 20%;
+            animation-delay: 3s;
+        }
+
+        @keyframes float {
+
+            0%,
+            100% {
+                transform: translateY(0) rotate(0deg);
+            }
+
+            50% {
+                transform: translateY(-30px) rotate(5deg);
+            }
+        }
+
+        .upload-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            border-radius: 25px;
+            padding: 40px;
+            width: 100%;
+            max-width: 600px;
+            z-index: 1;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+        }
+
+        .header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+
+        .back-btn {
+            background: var(--light-green);
+            color: var(--primary-green);
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            margin-right: 15px;
+            transition: all 0.3s;
+        }
+
+        .back-btn:hover {
+            background: var(--primary-green);
+            color: white;
+            transform: scale(1.05);
+        }
+
+        h2 {
+            color: var(--dark-green);
+            font-size: 24px;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .full-width {
+            grid-column: 1 / -1;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: var(--primary-green);
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        input[type="text"],
+        input[type="number"],
+        select,
+        textarea {
+            width: 100%;
+            padding: 12px 15px;
+            background: var(--light-green);
+            border: 2px solid transparent;
+            border-radius: 12px;
+            font-family: inherit;
+            font-size: 15px;
+            outline: none;
+            transition: all 0.3s;
+        }
+
+        input[type="text"]:focus,
+        input[type="number"]:focus,
+        select:focus,
+        textarea:focus {
+            background: white;
+            border-color: var(--primary-green);
+        }
+
+        input[type="file"] {
+            width: 100%;
+            padding: 10px;
+            background: var(--light-green);
+            border-radius: 12px;
+            font-family: inherit;
+            font-size: 14px;
+            cursor: pointer;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(135deg, var(--primary-green), var(--secondary-green));
+            color: white;
+            border: none;
+            border-radius: 50px;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-top: 10px;
+            grid-column: 1 / -1;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(45, 80, 22, 0.3);
+        }
+
+        @media (max-width: 500px) {
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="animated-background">
+        <div class="leaf leaf-1"></div>
+        <div class="leaf leaf-2"></div>
+    </div>
+
+    <div class="upload-card">
+        <div class="header">
+            <a href="home.html" class="back-btn"><i class="fas fa-arrow-left"></i></a>
+            <h2>Supply a Plant</h2>
+        </div>
+
+        <form id="uploadForm" class="form-grid">
+            <div class="form-group full-width">
+                <label>Plant Name</label>
+                <input type="text" id="plantName" required placeholder="e.g. Aloe Vera">
+            </div>
+
+            <div class="form-group">
+                <label>Category</label>
+                <select id="plantCategory" required>
+                    <option value="" disabled selected>Select Category</option>
+                    <option value="Medicinal">Medicinal Plants</option>
+                    <option value="Air Purifying">Air Purifying</option>
+                    <option value="Beauty">Beauty Plants</option>
+                    <option value="Fruit">Fruit Plants</option>
+                    <option value="Gifting">Gifting Plants</option>
+                    <option value="Lucky/Vastu">Lucky / Vastu Plants</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Plant Image</label>
+                <input type="file" id="plantImage" accept="image/*" required>
+            </div>
+
+            <div class="form-group">
+                <label>Price (₹)</label>
+                <input type="number" id="plantPrice" required placeholder="e.g. 299">
+            </div>
+
+            <div class="form-group">
+                <label>Stock Quantity</label>
+                <input type="number" id="plantStock" required placeholder="e.g. 10">
+            </div>
+
+            <div class="form-group full-width">
+                <label>Uses / Description</label>
+                <textarea id="plantUses" required rows="3" placeholder="Describe the plant's uses..."></textarea>
+            </div>
+
+            <button type="submit" class="submit-btn"><i class="fas fa-upload"></i> Submit for Approval</button>
+        </form>
+    </div>
+
+    <script src="notifications.js"></script>
+    <script>
+        // Check Auth
+        window.onload = function () {
+            if (!localStorage.getItem('token') || !localStorage.getItem('user')) {
+                window.location.href = 'login.html';
+            }
+        };
+
+        document.getElementById('uploadForm').addEventListener('submit', async function (e) {
+            e.preventDefault();
+
+            const fileInput = document.getElementById('plantImage');
+            const file = fileInput.files[0];
+
+            if (!file) {
+                showToast('Image Required', 'Please select an image.', 'warning');
+                return;
+            }
+
+            const token = localStorage.getItem('token');
+            const user = JSON.parse(localStorage.getItem('user'));
+
+            if (!token || !user) {
+                showToast('Login Required', 'Please login first.', 'info');
+                setTimeout(() => window.location.href = 'login.html', 1500);
+                return;
+            }
+
+            // Convert image to base64
+            const reader = new FileReader();
+            reader.onload = async function (event) {
+                const base64Image = event.target.result;
+                
+                const newPlant = {
+                    userId: user.id,
+                    plantName: document.getElementById('plantName').value,
+                    category: document.getElementById('plantCategory').value,
+                    image: base64Image,
+                    price: parseFloat(document.getElementById('plantPrice').value),
+                    stock: parseInt(document.getElementById('plantStock').value),
+                    description: document.getElementById('plantUses').value
+                };
+
+                try {
+                    const response = await fetch('/api/supply', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                            'Authorization': `Bearer ${token}`
+                        },
+                        body: JSON.stringify(newPlant)
+                    });
+
+                    const data = await response.json();
+
+                    if (response.ok) {
+                        showToast('Success', 'Plant submitted successfully! Tracking your submission...', 'success');
+                        setTimeout(() => window.location.href = 'submissions.html', 1500);
+                    } else {
+                        showToast('Error', data.message || 'Error submitting plant.', 'error');
+                    }
+                } catch (error) {
+                    console.error('Error submitting plant:', error);
+                    showToast('Server Error', 'Server error. Please try again.', 'error');
+                }
+            };
+            reader.readAsDataURL(file);
+        });
+    </script>
+</body>
+
+</html>
+

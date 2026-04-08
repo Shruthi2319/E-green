@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Medicinal Plants - AMMU MINI</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif;}
+body{background:#f4f8f5;}
+
+header{
+  background:#2e7d32;color:#fff;padding:20px;text-align:center;position:relative;
+}
+.back-btn{
+  position:absolute;left:20px;top:20px;border:none;background:#fff;color:#2e7d32;
+  padding:6px 12px;border-radius:6px;cursor:pointer;
+}
+.cart-icon{
+  position:absolute;right:20px;top:20px;
+  background:#fff;color:#2e7d32;padding:6px 12px;border-radius:20px;
+  font-weight:600;cursor:pointer;
+}
+
+.plants-grid{
+  padding:20px;
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:20px;
+}
+
+.plant-card{
+  background:#fff;border-radius:12px;padding:15px;text-align:center;
+  box-shadow:0 4px 12px rgba(0,0,0,0.1);
+}
+
+.plant-card img{
+  width:100%;height:160px;object-fit:cover;border-radius:8px;
+}
+
+.price{color:#2e7d32;font-weight:600;margin-bottom:8px;}
+
+.badge{
+  background:#ff9800;color:#fff;padding:3px 8px;
+  font-size:12px;border-radius:6px;margin-bottom:5px;
+}
+
+button{
+  border:none;padding:8px 12px;border-radius:6px;cursor:pointer;margin:5px;
+}
+.view-btn{background:#2e7d32;color:#fff;}
+.add-btn{background:#1b5e20;color:#fff;}
+
+.wishlist-btn{
+  background:transparent;
+  border:none;
+  font-size:22px;
+  cursor:pointer;
+}
+
+/* MODAL */
+.modal{
+  display:none;position:fixed;inset:0;background:rgba(0,0,0,0.5);
+  justify-content:center;align-items:center;
+}
+.modal-content{
+  background:#fff;padding:20px;border-radius:12px;width:90%;max-width:500px;
+}
+
+.supplier{
+  display:flex;justify-content:space-between;margin:10px 0;padding:10px;background:#f1f8f2;border-radius:8px;
+}
+
+/* TOAST */
+#toast{
+  position:fixed;top:80px;left:50%;
+  transform:translateX(-50%);
+  background:#fff;color:#2e7d32;
+  padding:12px 18px;border-radius:10px;
+  box-shadow:0 4px 15px rgba(0,0,0,0.2);
+  opacity:0;transition:0.3s;
+}
+#toast.show{opacity:1;}
+</style>
+</head>
+
+<body>
+
+<header>
+<button class="back-btn" onclick="location.href='home.html'">← Back</button>
+<h1>🌿 Medicinal Plants</h1>
+
+<div class="cart-icon" onclick="goToCart()">
+🛒 <span id="cartCount">0</span>
+</div>
+</header>
+<!-- 🔍 SEARCH + FILTER BAR -->
+<div style="
+padding:15px;
+display:flex;
+flex-wrap:wrap;
+gap:10px;
+justify-content:center;
+background:#ffffff;
+box-shadow:0 2px 8px rgba(0,0,0,0.08);
+">
+
+<input id="searchInput" 
+onkeyup="applyFilters()" 
+placeholder="🔍 Search plants..."
+style="
+padding:10px;
+border-radius:8px;
+border:1px solid #ccc;
+width:200px;
+outline:none;
+">
+
+<select id="sortSelect" onchange="applyFilters()" style="
+padding:10px;
+border-radius:8px;
+border:1px solid #ccc;
+cursor:pointer;
+">
+<option value="">Sort By</option>
+<option value="low">Price: Low → High</option>
+<option value="high">Price: High → Low</option>
+</select>
+
+<select id="stockFilter" onchange="applyFilters()" style="
+padding:10px;
+border-radius:8px;
+border:1px solid #ccc;
+cursor:pointer;
+">
+<option value="">Stock</option>
+<option value="instock">In Stock</option>
+<option value="out">Out of Stock</option>
+</select>
+
+<select id="priceFilter" onchange="applyFilters()" style="
+padding:10px;
+border-radius:8px;
+border:1px solid #ccc;
+cursor:pointer;
+">
+<option value="">Price Range</option>
+<option value="low">Below ₹150</option>
+<option value="mid">₹150 - ₹300</option>
+<option value="high">Above ₹300</option>
+</select>
+
+</div>
+<div class="plants-grid" id="plantsGrid"></div>
+
+<div class="modal" id="plantModal">
+<div class="modal-content">
+<span onclick="closeModal()">❌</span>
+<div id="modalBody"></div>
+</div>
+</div>
+
+<div id="toast"></div>
+<script>
+
+function goToCart(){ location.href="cart.html"; }
+
+/* DATA */
+const plantsData=[
+
+{
+name:"Aloe Vera",
+image:"https://m.media-amazon.com/images/I/71vDeWZkH8L._AC_UF350,350_QL80_.jpg",
+suppliers:[
+{name:"Green Nursery",price:199,stock:5,rating:4.5},
+{name:"Urban Plants",price:179,stock:2,rating:4.2},
+{name:"Eco Garden",price:189,stock:1,rating:4.7}
+]
+},
+
+{
+name:"Tulsi",
+image:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTaPjnMTbbNxOlS0S3P0ubYCtgVeBtY1xevvw&s",
+suppliers:[
+{name:"Fresh Roots",price:149,stock:0,rating:4.3},
+{name:"Green Nursery",price:129,stock:3,rating:4.6},
+{name:"Urban Plants",price:139,stock:1,rating:4.2}
+]
+},
+
+{
+name:"Mint",
+image:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSEc0Z2hbzk5b4pYo-M2_2RQD18arD2l77iiVEYwEn0GA&s",
+suppliers:[
+{name:"Green Nursery",price:99,stock:4,rating:4.2},
+{name:"Urban Plants",price:89,stock:1,rating:4.5}
+]
+},
+
+{
+name:"Ginger",
+image:"https://m.media-amazon.com/images/I/616Q0+29VZL.jpg",
+suppliers:[
+{name:"Farm Fresh",price:179,stock:3,rating:4.4},
+{name:"Eco Garden",price:159,stock:2,rating:4.6},
+{name:"Urban Plants",price:169,stock:1,rating:4.3}
+]
+},
+
+{
+name:"Lavender",
+image:"https://t3.ftcdn.net/jpg/04/43/37/02/360_F_443370298_k0py4bupxi0HUX243GhK0L2pZQcMDSvH.jpg",
+suppliers:[
+{name:"Urban Plants",price:299,stock:3,rating:4.6},
+{name:"Eco Garden",price:279,stock:2,rating:4.8},
+{name:"Green Nursery",price:289,stock:0,rating:4.5}
+]
+},
+
+{
+name:"Turmeric",
+image:"https://www.shutterstock.com/image-photo/turmeric-curcumin-powder-fresh-rhizome-260nw-2532539017.jpg",
+suppliers:[
+{name:"Farm Fresh",price:159,stock:2,rating:4.4},
+{name:"Green Nursery",price:149,stock:4,rating:4.6},
+{name:"Eco Garden",price:155,stock:1,rating:4.5}
+]
+},
+
+{
+name:"Ashwagandha",
+image:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSzDOmTBVPHCrbXfPIgLSaMIe_lrnehay9v0A&s",
+suppliers:[
+{name:"Eco Garden",price:349,stock:1,rating:4.7},
+{name:"Urban Plants",price:329,stock:2,rating:4.5},
+{name:"Green Nursery",price:339,stock:0,rating:4.6}
+]
+},
+
+{
+name:"Coriander",
+image:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRBaBmI-Kn-aacUGALTHSMEITwxDKGRaU7-yA&s",
+suppliers:[
+{name:"Green Nursery",price:89,stock:5,rating:4.2},
+{name:"Farm Fresh",price:79,stock:2,rating:4.5},
+{name:"Urban Plants",price:85,stock:1,rating:4.3}
+]
+},
+
+{
+name:"Chamomile",
+image:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSaok9TMNoU3kQDvc3_gh07fXsqgVfbSImUCw&s",
+suppliers:[
+{name:"Urban Plants",price:259,stock:2,rating:4.6},
+{name:"Eco Garden",price:239,stock:1,rating:4.7},
+{name:"Green Nursery",price:249,stock:0,rating:4.5}
+]
+},
+
+{
+name:"Neem",
+image:"https://www.sainursery.com.au/uploads/services/1653389900_D3DF0CA2-9239-4D18-A439-DF8A3E8C1B13.jpeg",
+suppliers:[
+{name:"Green Nursery",price:199,stock:3,rating:4.4},
+{name:"Eco Garden",price:179,stock:2,rating:4.6},
+{name:"Farm Fresh",price:189,stock:1,rating:4.5}
+]
+}
+
+];
+/* GLOBAL STATE */
+let filteredPlants=[...plantsData];
+
+/* INIT */
+updateCartCount();
+renderPlants();
+
+/* 🔥 MAIN FILTER FUNCTION (SEARCH + SORT + FILTER COMBINED) */
+function applyFilters(){
+
+const search=document.getElementById("searchInput")?.value.toLowerCase() || "";
+const sort=document.getElementById("sortSelect")?.value || "";
+const stock=document.getElementById("stockFilter")?.value || "";
+const price=document.getElementById("priceFilter")?.value || "";
+
+/* FILTER */
+filteredPlants = plantsData.filter(p=>{
+
+const nameMatch = p.name.toLowerCase().includes(search);
+
+const minPrice = getMinPrice(p);
+const hasStock = p.suppliers.some(s=>s.stock>0);
+
+let stockMatch=true;
+if(stock==="instock") stockMatch=hasStock;
+if(stock==="out") stockMatch=!hasStock;
+
+let priceMatch=true;
+if(price==="low") priceMatch=minPrice<150;
+if(price==="mid") priceMatch=minPrice>=150 && minPrice<=300;
+if(price==="high") priceMatch=minPrice>300;
+
+return nameMatch && stockMatch && priceMatch;
+
+});
+
+/* SORT */
+if(sort==="low"){
+filteredPlants.sort((a,b)=>getMinPrice(a)-getMinPrice(b));
+}
+if(sort==="high"){
+filteredPlants.sort((a,b)=>getMinPrice(b)-getMinPrice(a));
+}
+
+renderPlants();
+}
+
+/* HELPER */
+function getMinPrice(p){
+return Math.min(...p.suppliers.map(s=>s.price));
+}
+
+/* RENDER */
+function renderPlants(){
+const grid=document.getElementById("plantsGrid");
+grid.innerHTML="";
+
+const wishlist=JSON.parse(localStorage.getItem("wishlist"))||[];
+
+filteredPlants.forEach(p=>{
+
+/* SORT suppliers */
+p.suppliers.sort((a,b)=>a.price-b.price || b.rating-a.rating);
+
+const available=p.suppliers.filter(s=>s.stock>0);
+const isOut=available.length===0;
+const best=available[0];
+
+const isWishlisted=wishlist.some(w=>w.name===p.name);
+
+const card=document.createElement("div");
+card.className="plant-card";
+
+card.innerHTML=`
+<img src="${p.image}">
+<h3>${p.name}</h3>
+
+${isOut 
+? `<div class="badge" style="background:red;">Out of Stock</div>`
+: `<div class="badge">Best Deal 🔥</div>`
+}
+
+<div class="price">${isOut?"Unavailable":"₹ "+best.price}</div>
+
+<button class="view-btn">Compare</button>
+<button class="add-btn" ${isOut?"disabled":""}>
+${isOut?"Out":"Add to Cart"}
+</button>
+
+<button class="wishlist-btn">${isWishlisted?'❤️':'🤍'}</button>
+`;
+
+/* EVENTS */
+card.querySelector(".wishlist-btn").onclick=()=>{
+toggleWishlist(p);
+renderPlants();
+};
+
+if(!isOut){
+card.querySelector(".add-btn").onclick=()=>{
+addToCart(p,best);
+};
+}
+
+card.querySelector(".view-btn").onclick=()=>{
+openModal(p);
+};
+
+grid.appendChild(card);
+
+});
+}
+
+/* MODAL */
+function openModal(p){
+const modal=document.getElementById("plantModal");
+const body=document.getElementById("modalBody");
+
+body.innerHTML="<h2>"+p.name+"</h2>";
+
+p.suppliers.forEach(s=>{
+
+const div=document.createElement("div");
+div.className="supplier";
+
+let stockText="";
+if(s.stock===0){
+stockText="Out of Stock";
+}else if(s.stock<=3){
+stockText="Only "+s.stock+" left 🔥";
+}else{
+stockText="In Stock";
+}
+
+div.innerHTML=`
+<div>
+<strong>${s.name}</strong><br>
+⭐ ${s.rating}<br>
+${stockText}
+</div>
+
+<div>
+<div>₹${s.price}</div>
+<button ${s.stock===0?"disabled":""}>${s.stock===0?"Out":"Buy"}</button>
+</div>
+`;
+
+const btn=div.querySelector("button");
+
+if(s.stock>0){
+btn.onclick=()=>{
+addToCart(p,s);
+};
+}
+
+body.appendChild(div);
+
+});
+
+modal.style.display="flex";
+}
+
+/* CLOSE MODAL */
+window.onclick=function(e){
+const modal=document.getElementById("plantModal");
+if(e.target===modal){
+modal.style.display="none";
+}
+};
+
+function closeModal(){
+document.getElementById("plantModal").style.display="none";
+}
+
+/* CART */
+function addToCart(plant,supplier){
+
+if(supplier.stock<=0){
+showToast("Out of stock ❌");
+return;
+}
+
+supplier.stock--;
+
+let cart=JSON.parse(localStorage.getItem("cart"))||[];
+
+cart.push({
+name:plant.name,
+price:supplier.price,
+image:plant.image,
+quantity:1
+});
+
+localStorage.setItem("cart",JSON.stringify(cart));
+
+updateCartCount();
+renderPlants();
+showToast("Added 🌱");
+}
+
+/* WISHLIST */
+function toggleWishlist(product){
+let wishlist=JSON.parse(localStorage.getItem("wishlist"))||[];
+
+const index=wishlist.findIndex(i=>i.name===product.name);
+
+if(index>-1){
+wishlist.splice(index,1);
+}else{
+wishlist.push({
+  name: product.name,
+  image: product.image,
+  price: Math.min(...product.suppliers.map(s => s.price))
+});
+}
+
+localStorage.setItem("wishlist",JSON.stringify(wishlist));
+}
+
+/* COUNT */
+function updateCartCount(){
+let cart=JSON.parse(localStorage.getItem("cart"))||[];
+document.getElementById("cartCount").innerText=cart.length;
+}
+
+/* TOAST */
+function showToast(msg){
+const t=document.getElementById("toast");
+t.innerText=msg;
+t.classList.add("show");
+setTimeout(()=>t.classList.remove("show"),2000);
+}
+
+</script>
+
+
+</body>
+</html>

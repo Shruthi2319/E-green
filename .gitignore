@@ -1,0 +1,16 @@
+# Dependencies
+node_modules/
+
+# Environment variables (contains DB credentials & JWT secret)
+.env
+
+# VS Code settings
+.vscode/
+
+# Logs
+*.log
+npm-debug.log*
+
+# OS generated files
+.DS_Store
+Thumbs.db

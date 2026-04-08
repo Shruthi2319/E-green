@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>E-Green House - Product Detail</title>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="notifications.css">
+
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-green: #2d5016;
+            --secondary-green: #4a7c59;
+            --dark-green: #1a3a2e;
+            --light-green: #e8f5e9;
+            --accent-green: #76c893;
+            --text-dark: #1a1a1a;
+            --text-light: #666666;
+            --white: #ffffff;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #0a2f1f 0%, #1a4d2e 50%, #2d5016 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .back-btn {
+            display: inline-flex;
+            align-items: center;
+            padding: 10px 20px;
+            background: rgba(255, 255, 255, 0.9);
+            color: var(--primary-green);
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 600;
+            margin-bottom: 20px;
+            transition: all 0.3s;
+        }
+
+        .back-btn:hover {
+            background: white;
+            transform: translateX(-5px);
+        }
+
+        .back-btn i {
+            margin-right: 8px;
+        }
+
+        .product-wrapper {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 30px;
+            overflow: hidden;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            box-shadow: 0 15px 50px rgba(0, 0, 0, 0.3);
+        }
+
+        .product-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            min-height: 500px;
+        }
+
+        .product-details {
+            padding: 40px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .category-tag {
+            color: var(--secondary-green);
+            font-size: 14px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 10px;
+        }
+
+        .title {
+            font-size: 36px;
+            color: var(--dark-green);
+            margin-bottom: 15px;
+            line-height: 1.2;
+        }
+
+        .price {
+            font-size: 32px;
+            font-weight: 700;
+            color: var(--primary-green);
+            margin-bottom: 20px;
+        }
+
+        .stock-status {
+            display: inline-block;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 25px;
+        }
+
+        .in-stock {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .out-stock {
+            background: #f8d7da;
+            color: #721c24;
+        }
+
+        .description-box {
+            background: var(--light-green);
+            padding: 20px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            flex-grow: 1;
+        }
+
+        .description-box h4 {
+            color: var(--dark-green);
+            margin-bottom: 10px;
+            font-size: 16px;
+        }
+
+        .description-box p {
+            color: var(--text-light);
+            font-size: 15px;
+            line-height: 1.6;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 15px;
+        }
+
+        .btn-cart {
+            flex: 1;
+            padding: 15px;
+            background: linear-gradient(135deg, var(--primary-green), var(--secondary-green));
+            color: white;
+            border: none;
+            border-radius: 50px;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .btn-wishlist {
+            padding: 15px 25px;
+            background: white;
+            color: var(--primary-green);
+            border: 2px solid var(--primary-green);
+            border-radius: 50px;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .btn-cart:hover {
+            box-shadow: 0 5px 15px rgba(45, 80, 22, 0.4);
+            transform: translateY(-3px);
+        }
+
+        .btn-wishlist:hover {
+            background: var(--light-green);
+            transform: translateY(-3px);
+        }
+
+        .btn-disabled {
+            background: #ccc !important;
+            cursor: not-allowed !important;
+            transform: none !important;
+            box-shadow: none !important;
+        }
+
+        @media (max-width: 768px) {
+            .product-wrapper {
+                grid-template-columns: 1fr;
+            }
+
+            .product-image {
+                min-height: 300px;
+            }
+
+            .action-buttons {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <a href="javascript:history.back()" class="back-btn"><i class="fas fa-arrow-left"></i> Back to Products</a>
+
+        <div class="product-wrapper" id="productContainer">
+            <!-- Loaded dynamically -->
+            <div style="padding: 50px; text-align: center; grid-column: 1 / -1;">Loading product details...</div>
+        </div>
+    </div>
+
+    <script src="notifications.js"></script>
+    <script>
+        const urlParams = new URLSearchParams(window.location.search);
+        const productId = urlParams.get('id');
+        let currentProduct = null;
+
+        window.onload = function () {
+            if (!productId) {
+                document.getElementById('productContainer').innerHTML = '<div style="padding: 50px; grid-column: 1/-1;">Product not found.</div>';
+                return;
+            }
+
+            const allPlants = JSON.parse(localStorage.getItem('all_plants')) || [];
+            currentProduct = allPlants.find(p => p.id === productId);
+
+            if (!currentProduct) {
+                document.getElementById('productContainer').innerHTML = '<div style="padding: 50px; grid-column: 1/-1;">Product not found.</div>';
+                return;
+            }
+
+            renderProduct();
+        };
+
+        function renderProduct() {
+            const container = document.getElementById('productContainer');
+            const inStock = currentProduct.stock > 0;
+
+            container.innerHTML = `
+                <img src="${currentProduct.image || 'https://via.placeholder.com/800x800'}" class="product-image" alt="${currentProduct.name}">
+                
+                <div class="product-details">
+                    <div class="category-tag">${currentProduct.category}</div>
+                    <h1 class="title">${currentProduct.name}</h1>
+                    <div class="price">₹${currentProduct.price}</div>
+                    
+                    <div class="stock-status ${inStock ? 'in-stock' : 'out-stock'}">
+                        <i class="fas ${inStock ? 'fa-check-circle' : 'fa-times-circle'}"></i> 
+                        ${inStock ? 'In Stock (' + currentProduct.stock + ' available)' : 'Out of Stock'}
+                    </div>
+                    
+                    <div class="description-box">
+                        <h4><i class="fas fa-info-circle"></i> Uses & Information</h4>
+                        <p>${currentProduct.uses || 'No detailed information provided.'}</p>
+                        <p style="margin-top: 15px; font-size: 13px;"><em>Supplied by: ${currentProduct.supplierName}</em></p>
+                    </div>
+                    
+                    <div class="action-buttons">
+                        <button class="btn-buy ${!inStock ? 'btn-disabled' : ''}" onclick="buyNow()" ${!inStock ? 'disabled' : ''}>
+                            <i class="fas fa-bolt" style="margin-right: 8px;"></i> Buy Now
+                        </button>
+                        <button class="btn-cart ${!inStock ? 'btn-disabled' : ''}" onclick="addToCart()" ${!inStock ? 'disabled' : ''}>
+                            <i class="fas fa-shopping-cart" style="margin-right: 8px;"></i> Add to Cart
+                        </button>
+                        <button class="btn-wishlist" onclick="toggleWishlist()" style="background: white; border: 2px solid #e74c3c; color: #e74c3c; padding: 12px 25px; border-radius: 12px; font-weight: 600; cursor: pointer; transition: 0.3s; display: flex; align-items: center; justify-content: center; gap: 8px;">
+                            <i class="${isInWishlist(currentProduct.id) ? 'fas' : 'far'} fa-heart"></i>
+                            ${isInWishlist(currentProduct.id) ? 'Wishlisted' : 'Add to Wishlist'}
+                        </button>
+                    </div>
+                </div>
+            `;
+        }
+
+        function addToCart() {
+            if (!currentProduct || currentProduct.stock <= 0) return;
+
+            let cart = JSON.parse(localStorage.getItem('cart')) || [];
+
+            // Just push the item to cart
+            cart.push({
+                id: currentProduct.id,
+                name: currentProduct.name,
+                price: currentProduct.price,
+                image: currentProduct.image
+            });
+
+            localStorage.setItem('cart', JSON.stringify(cart));
+            showToast('Added to Cart', currentProduct.name + ' added successfully!', 'success');
+
+            // Optionally redirect to cart
+            // window.location.href = 'CART.HTML';
+        }
+
+        function buyNow() {
+            if (!currentProduct || currentProduct.stock <= 0) return;
+
+            // Set the immediate purchase item in localStorage to skip cart
+            localStorage.setItem('buy_now_item', JSON.stringify({
+                id: currentProduct.id,
+                name: currentProduct.name,
+                price: currentProduct.price,
+                image: currentProduct.image
+            }));
+
+            window.location.href = 'checkout.html?mode=buynow';
+        }
+
+        function isInWishlist(id) {
+            let wishlist = JSON.parse(localStorage.getItem("wishlist")) || [];
+            return wishlist.some(item => item.id === id);
+        }
+
+        function toggleWishlist() {
+            if (!currentProduct) return;
+            let wishlist = JSON.parse(localStorage.getItem("wishlist")) || [];
+            const index = wishlist.findIndex(item => item.id === currentProduct.id);
+            if (index > -1) {
+                wishlist.splice(index, 1);
+                showToast('Wishlist', `${currentProduct.name} removed from wishlist`, 'info');
+            } else {
+                wishlist.push(currentProduct);
+                showToast('Wishlist', `${currentProduct.name} added to wishlist ❤️`, 'success');
+            }
+            localStorage.setItem("wishlist", JSON.stringify(wishlist));
+            renderProduct();
+        }
+    </script>
+</body>
+
+</html>
+
