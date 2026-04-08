@@ -3,10 +3,11 @@ require('dotenv').config();
 
 // Create a database connection pool for better performance and promise support
 const pool = mysql.createPool({
-    host: process.env.DB_HOST || 'localhost',
-    user: process.env.DB_USER || 'root',
-    password: process.env.DB_PASSWORD || '',
-    database: process.env.DB_NAME || 'egreen_db',
+    host: process.env.DB_HOST,
+    user: process.env.DB_USER,
+    password: process.env.DB_PASSWORD,
+    database: process.env.DB_NAME,
+    port: process.env.DB_PORT,
     waitForConnections: true,
     connectionLimit: 10,
     queueLimit: 0
@@ -17,7 +18,7 @@ const pool = mysql.createPool({
     try {
         const connection = await pool.getConnection();
         console.log('✅ CONNECTED TO MYSQL (XAMPP)');
-        
+
         // Increase packet size for the session to allow large image uploads
         try {
             await connection.query('SET SESSION max_allowed_packet = 104857600'); // 100MB
